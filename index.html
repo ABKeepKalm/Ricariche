@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ricariche">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADv0lEQVR4Xu3cQVIbSRRFUeMp3hu9EnotvZNenBfQQciBsUBSVb2s6sr/z5kjJjdeJhkhnp5fX77BVt+3/iC8ERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBERHQAD//+XfAp8xJQKnO9fheGCkLFGk+PxYooh4BjfHj77/GfNCEHGEbmZ8LARER0Bbm552AVlPPRwIiIqB1zM8VAa2gns8ERERAS92an86viN6BlnJ43WKBiAjoMfNzh4AeUM99AiIioHvMz0MCIiKgm8zPEgL6mnoWElCk+TO0l2jzk7JA1xxeqwiIiID+YH7WEtBv6tlAQEQE9Iv52UZAb9SzmYC284roIdH8pCwQke4Buf2EWgeknlzrgMj1Dcj8DNE0IPWM0jQgRukY0JD58Yp40S6gIfXwrl1AjNUrIPMzXKOA1LOHRgGxhy4BmZ+ddAmInbQIyPzsp35A6tlV/YD24Bm6y0Oi+dlb5QVSzwEqB8QBnp5fXw74NccrNj+nvXXVXCD1HKZmQBymYEDm50jVAlLPwaoFxMFKBWR+jlcqoEpO+3f7lToBFZufWRQJqFg9s8xPx6/1nN9E9RQJqNL8zFVPhYAq1TOjInegGqabn+kXqNL8zFjP3AFVqmdejrBTmHR+Jl6gSvMzbz2zBlSpntk5wv5nU8/PlAtUaX5mr2fKgDiVyY4w83M2MwWknhOaKSBOaJqAzM85zRGQek5rjoA4rQkCMj9nVvafKyR2SrbAs+FnEywQZyaga+ZnFQEdoeThdSGg3RWuR0CkLNC+as+PBdr3Bl2+HgGRcoTtpcP8WKC9NKlHQKQcYb+NeoPuMz8WaLxW9QiIlCNspG7zY4FGaliPgMbfoLtxhI3Rc34s0Bht6xEQKUdYqvP8WKBfNr9BN69HQKQcYduZHwu0nXouLNAW6nknoO03aCzQFubnIwu0jnquCIiIgFYwP591D2j5G7R6vtQ9IEICWsT83CKgx9Rzh4CItA5oyQ3a/NzXOqCH1POQgIgI6Cbzs4SAvqaehfoGtOQGzUN9A7rD/CwnoGvqWUVARAT0B/OzVtOAvrxBq2eDpgF9pp5tBEREQG/Mz2YCUk+kY0DeoAfqGNBHDq9Q64DUk2sdELm+AZmfIdoFdLlBq2eUdgExVseAzM9AT8+vLwM/jm46LhADCYiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiMh/tFXP0q7SMP4AAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADv0lEQVR4Xu3cQVIbSRRFUeMp3hu9EnotvZNenBfQQciBsUBSVb2s6sr/z5kjJjdeJhkhnp5fX77BVt+3/iC8ERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBERHQAD//+XfAp8xJQKnO9fheGCkLFGk+PxYooh4BjfHj77/GfNCEHGEbmZ8LARER0Bbm552AVlPPRwIiIqB1zM8VAa2gns8ERERAS92an86viN6BlnJ43WKBiAjoMfNzh4AeUM99AiIioHvMz0MCIiKgm8zPEgL6mnoWElCk+TO0l2jzk7JA1xxeqwiIiID+YH7WEtBv6tlAQEQE9Iv52UZAb9SzmYC284roIdH8pCwQke4Buf2EWgeknlzrgMj1Dcj8DNE0IPWM0jQgRukY0JD58Yp40S6gIfXwrl1AjNUrIPMzXKOA1LOHRgGxhy4BmZ+ddAmInbQIyPzsp35A6tlV/YD24Bm6y0Oi+dlb5QVSzwEqB8QBnp5fXw74NccrNj+nvXXVXCD1HKZmQBymYEDm50jVAlLPwaoFxMFKBWR+jlcqoEpO+3f7lToBFZufWRQJqFg9s8xPx6/1nN9E9RQJqNL8zFVPhYAq1TOjInegGqabn+kXqNL8zFjP3AFVqmdejrBTmHR+Jl6gSvMzbz2zBlSpntk5wv5nU8/PlAtUaX5mr2fKgDiVyY4w83M2MwWknhOaKSBOaJqAzM85zRGQek5rjoA4rQkCMj9nVvafKyR2SrbAs+FnEywQZyaga+ZnFQEdoeThdSGg3RWuR0CkLNC+as+PBdr3Bl2+HgGRcoTtpcP8WKC9NKlHQKQcYb+NeoPuMz8WaLxW9QiIlCNspG7zY4FGaliPgMbfoLtxhI3Rc34s0Bht6xEQKUdYqvP8WKBfNr9BN69HQKQcYduZHwu0nXouLNAW6nknoO03aCzQFubnIwu0jnquCIiIgFYwP591D2j5G7R6vtQ9IEICWsT83CKgx9Rzh4CItA5oyQ3a/NzXOqCH1POQgIgI6Cbzs4SAvqaehfoGtOQGzUN9A7rD/CwnoGvqWUVARAT0B/OzVtOAvrxBq2eDpgF9pp5tBEREQG/Mz2YCUk+kY0DeoAfqGNBHDq9Q64DUk2sdELm+AZmfIdoFdLlBq2eUdgExVseAzM9AT8+vLwM/jm46LhADCYiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiMh/tFXP0q7SMP4AAAAASUVORK5CYII=">
+<title>Ricariche</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--fg:#15201c;--mut:#5d6b66;--line:#d8dfdc;--acc:#0b6e4f;--good:#0a7a3f;--bad:#c02b2b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1513;--card:#1a2320;--fg:#eef3f1;--mut:#9fada8;--line:#2e3b36;--acc:#13936b;--good:#4cd68a;--bad:#ff7b72}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 -apple-system,system-ui,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto;padding:14px}
+h1{font-size:24px;margin:6px 0 12px}h2{font-size:18px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;font-size:19px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px}
+textarea{font-size:16px;height:130px;font-family:monospace}
+button{font:inherit;font-weight:700;min-height:56px;width:100%;border-radius:14px;border:0;background:var(--acc);color:#fff;margin-top:14px;padding:10px}
+button.sec{background:transparent;color:var(--fg);border:2px solid var(--line)}
+button.del{background:transparent;color:var(--bad);border:2px solid var(--line)}
+.seg{display:flex;gap:10px}.seg button{margin:0}.seg button:not(.on){background:transparent;color:var(--fg);border:2px solid var(--line)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:6px}
+nav button{margin:0;background:transparent;color:var(--mut);font-size:13px;padding:6px 0;min-width:0}
+nav button.on{background:var(--acc);color:#fff}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.row span{color:var(--mut)}.row b{text-align:right;white-space:nowrap}
+.big{font-size:34px;font-weight:800}.good{color:var(--good)}.bad{color:var(--bad)}.mut{color:var(--mut);font-size:15px}
+.err{color:var(--bad);font-weight:700;margin-top:10px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);width:min(92vw,420px)}
+.seg.tre{gap:6px}.seg.tre button{font-size:15px;padding:6px 2px}
+:root{--s1:#2a78d6;--s2:#eb6834}@media (prefers-color-scheme:dark){:root{--s1:#3987e5;--s2:#d95926}}
+.graf{display:flex;margin:10px -4px}.scorri{overflow-x:auto;flex:1;min-width:0}.graf svg{display:block;flex:none}
+.graf text{fill:var(--mut);font-size:10.5px}.graf .forte{fill:var(--fg);font-size:13px;font-weight:700}
+.grid{stroke:var(--line);stroke-width:1;opacity:.6}.zero{stroke:var(--mut);stroke-width:1}.sep{stroke:var(--mut);stroke-dasharray:3 3}
+.anno{fill:none;stroke:var(--mut)}.linea{fill:none;stroke-width:2}.linea.s1{stroke:var(--s1)}.linea.s2{stroke:var(--s2)}
+.punto{stroke:var(--card);stroke-width:2}.punto.s1{fill:var(--s1)}.punto.s2{fill:var(--s2)}.tocco{fill:transparent}
+.leg{display:flex;gap:16px}.leg i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}i.s1{background:var(--s1)}i.s2{background:var(--s2)}
+select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg">
+<b>Eliminare questa ricarica?</b>
+<p class="mut">Se è avvenuta davvero, il confronto del periodo precedente viene escluso: senza di lei il calcolo sarebbe falsato.</p>
+<button data-del="errore">Era un inserimento sbagliato</button>
+<button data-del="vera" class="sec">È avvenuta, eliminala lo stesso</button>
+<button data-del="" class="sec">Annulla</button>
+</dialog>
+<script>
+"use strict";
+const KEY="ricariche-ev-v1", L100=5.2, UTILI=46;
+let db={list:[],pending:null,start:null}, tab="nuova", memOnly=false, delId=null;
+function valid(d){
+  const n=v=>typeof v==="number"&&isFinite(v)&&v>=0, day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+  const start=r=>r&&day(r.data)&&n(r.km)&&n(r.p0)&&r.p0<=100&&n(r.a0);
+  return !!d&&Array.isArray(d.list)&&d.list.every(r=>start(r)&&typeof r.id==="string"&&/^\w+$/.test(r.id)&&n(r.p1)&&r.p1<=100&&n(r.a1)&&n(r.costo)&&(r.kwh===null||n(r.kwh))&&(r.luogo==="casa"||r.luogo==="pubblica")&&n(r.gas))&&(d.pending===null||start(d.pending))&&(d.start==null||(day(d.start.data)&&n(d.start.km)&&n(d.start.p)&&d.start.p<=100));
+}
+try{const s=localStorage.getItem(KEY); if(s){const d=JSON.parse(s); if(valid(d))db=d; else memOnly=true;}
+  localStorage.setItem(KEY+"-test","1")}catch(e){memOnly=true}
+function save(){ if(memOnly)return; try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){memOnly=true} }
+
+/* Il periodo di una ricarica va dalla sua fine all'inizio della successiva. */
+function compute(list){
+  const l=[...list].sort((a,b)=>a.km-b.km||a.data.localeCompare(b.data));
+  return l.map((r,i)=>{
+    const nx=l[i+1], o={r};
+    if(!nx){o.why="attesa";}
+    else if(r.gap){o.why="Periodo escluso: è stata eliminata una ricarica.";}
+    else{
+      const km=nx.km-r.km, usata=r.p1-nx.p0, agg=r.p1-r.p0;
+      if(km<=0||usata<=0||agg<=0) o.why="Non calcolabile: controlla km e percentuali (o manca una ricarica).";
+      else{o.km=km;o.ev=r.costo*usata/agg;o.ds=km*L100/100*r.gas;o.kwhUso=usata*UTILI/100;o.diff=o.ds-o.ev;}
+    }
+    return o;
+  });
+}
+/* Stima immediata: km di autonomia aggiunti dalla ricarica. */
+function stima(r){const km=r.a1-r.a0; return km>0?{km,diff:km*L100/100*r.gas-r.costo}:null}
+
+const eur=(v,d=2)=>v.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d})+" €";
+const num=(v,d=0)=>v.toLocaleString("it-IT",{maximumFractionDigits:d});
+const data=s=>s.split("-").reverse().join("/");
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+const esito=v=>v>=0?`<b class="good">Risparmio ${eur(v)}</b>`:`<b class="bad">Spesa in più ${eur(-v)}</b>`;
+const oggi=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const lastGas=()=>db.list.length?[...db.list].sort((a,b)=>a.data.localeCompare(b.data)||a.km-b.km).at(-1).gas:null;
+const field=(id,t,extra="")=>`<label for="${id}">${t}</label><input id="${id}" inputmode="decimal" autocomplete="off" ${extra}>`;
+
+function viewNuova(){
+  const p=db.pending;
+  if(!p) return `<h1>Inizio ricarica</h1><form class="card" id="f0">
+<label for="data">Data</label><input id="data" type="date" value="${oggi()}">
+${field("km","Km totali del contachilometri")}${field("p0","Batteria (%)")}${field("a0","Autonomia residua (km)")}
+<div class="err" id="err"></div><button>Salva inizio</button></form>`;
+  const g=lastGas();
+  return `<h1>Fine ricarica</h1><div class="card">${row("Iniziata il",data(p.data))}${row("Contachilometri",num(p.km)+" km")}${row("Partenza",num(p.p0,1)+"% · "+num(p.a0)+" km")}</div>
+<form class="card" id="f1">
+${field("p1","Batteria (%)")}${field("a1","Autonomia (km)")}
+<label>Luogo</label><div class="seg"><button type="button" data-luogo="casa">🏠 Casa</button><button type="button" data-luogo="pubblica">⚡ Pubblica</button></div><input type="hidden" id="luogo">
+<div id="boxCasa" hidden>${field("kwhC","kWh prelevati (dato wallbox)")}${field("prezzo","Prezzo di casa oggi (€/kWh)",'placeholder="es. 0,29"')}<div class="row"><span>Costo calcolato</span><b id="calc">—</b></div></div>
+<div id="boxPub" hidden>${field("costo","Costo della ricarica (€)")}${field("kwh","kWh caricati (facoltativo)")}</div>
+${field("gas","Gasolio oggi (€/litro)",g!==null?`placeholder="vuoto = ${num(g,3)}"`:"")}
+<div class="err" id="err"></div><button>Concludi ricarica</button><button type="button" class="sec" id="annulla">Annulla questa ricarica</button></form>`;
+}
+function viewStorico(){
+  const c=compute(db.list).reverse();
+  if(!c.length) return `<h1>Storico</h1><div class="card">Nessuna ricarica conclusa.</div>`;
+  return `<h1>Storico</h1>`+c.map(({r,...o})=>{
+    let box;
+    if(o.km!==undefined) box=row("Km percorsi dopo",num(o.km)+" km")+row("Costo elettrico di quei km",eur(o.ev))+row("Con il diesel",eur(o.ds))+row("Consumo",num(o.kwhUso/o.km*100,1)+" kWh/100 km")+row("Confronto",esito(o.diff));
+    else if(o.why==="attesa"){const s=stima(r);box=(s?row("Stima su "+num(s.km)+" km di autonomia",esito(s.diff)):"")+`<div class="mut">Il dato reale arriva alla prossima ricarica.</div>`;}
+    else box=`<div class="mut">${o.why}</div>`;
+    return `<div class="card"><b>${data(r.data)} · ${r.luogo==="casa"?"🏠 Casa":"⚡ Pubblica"}</b>
+${row("Pagato",eur(r.costo)+(r.kwh?" · "+num(r.kwh,2)+" kWh":""))}${r.kwh?row("Prezzo elettricità",eur(r.costo/r.kwh,3)+"/kWh"):""}${row("Gasolio",eur(r.gas,3)+"/l")}
+${r.kwh?row("Perdite di ricarica",num(Math.max(0,1-(r.p1-r.p0)*UTILI/100/r.kwh)*100)+"%"):""}${row("Batteria",num(r.p0,1)+"% → "+num(r.p1,1)+"%")}${row("Autonomia",num(r.a0)+" → "+num(r.a1)+" km")}${row("Contachilometri",num(r.km)+" km")}<hr>${box}
+<button class="del" data-id="${r.id}">Elimina</button></div>`}).join("");
+}
+function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
+function formStart(){
+  const s=db.start;
+  return `<form id="fs"><label for="sdata">Data di partenza</label><input id="sdata" type="date" value="${s?s.data:oggi()}">
+${field("skm","Km sul contachilometri",s?`value="${s.km}"`:"")}${field("sp","Batteria (%)",s?`value="${String(s.p).replace(".",",")}"`:"")}
+<div class="err" id="err"></div><button>Salva partenza</button></form>`;
+}
+function viewInizio(){
+  const s=db.start;
+  if(!s) return `<div class="card"><b>Punto di partenza</b><div class="mut">Segna km e batteria da cui inizia il monitoraggio.</div>${formStart()}</div>`;
+  const ult=Math.max(s.km,...db.list.map(r=>r.km),db.pending?db.pending.km:0);
+  const paga=k=>sum(db.list.filter(r=>r.luogo===k),r=>r.costo);
+  const ok=compute(db.list).filter(o=>o.km!==undefined), km=sum(ok,o=>o.km), diff=sum(ok,o=>o.diff);
+  const prima=Math.min(...db.list.map(r=>r.km),db.pending?db.pending.km:Infinity);
+  return `<div class="card"><b>Dal ${data(s.data)}</b>${row("Km di partenza",num(s.km)+" km · "+num(s.p,1)+"%")}${row("Km percorsi finora",num(ult-s.km)+" km")}
+${isFinite(prima)?row("di cui prima della 1ª ricarica",num(prima-s.km)+" km"):""}${row("di cui confrontati",num(km)+" km")}<hr>
+${row("Pagato a casa",eur(paga("casa")))}${row("Pagato alle colonnine",eur(paga("pubblica")))}${row("Pagato in totale",eur(paga("casa")+paga("pubblica")))}<hr>
+${row("Rispetto al diesel",ok.length?esito(diff):"—")}
+<div class="mut">Km aggiornati all'ultima ricarica segnata. Il confronto esclude i km senza una spesa associata.</div>
+<details><summary class="mut" style="padding:12px 0">Modifica partenza</summary>${formStart()}</details></div>`;
+}
+function viewTotali(){
+  const c=compute(db.list), ok=c.filter(o=>o.km!==undefined);
+  const km=sum(ok,o=>o.km), ev=sum(ok,o=>o.ev), ds=sum(ok,o=>o.ds), diff=ds-ev;
+  let h=`<h1>Totali</h1>${viewInizio()}<h2>Confronto sui km misurati</h2><div class="card">${ok.length?`<div class="big ${diff>=0?"good":"bad"}">${eur(Math.abs(diff))}</div><div>${diff>=0?"risparmiati":"spesi in più"} rispetto al diesel</div><hr>
+${row("Km confrontati",num(km)+" km")}${row("Elettrico",eur(ev))}${row("Diesel",eur(ds))}${row("Elettrico per 100 km",eur(ev/km*100))}${row("Diesel per 100 km",eur(ds/km*100))}${row("Consumo auto (dalla batteria)",num(sum(ok,o=>o.kwhUso)/km*100,1)+" kWh/100 km")}`:"Servono almeno due ricariche concluse per il confronto reale."}</div>`;
+  for(const [k,t] of [["casa","🏠 Casa"],["pubblica","⚡ Pubblica"]]){
+    const a=db.list.filter(r=>r.luogo===k), w=a.filter(r=>r.kwh>0), o=ok.filter(x=>x.r.luogo===k), okm=sum(o,x=>x.km);
+    h+=`<div class="card"><h2 style="margin-top:0">${t}</h2>${row("Ricariche",a.length)}${row("Totale pagato",eur(sum(a,r=>r.costo)))}
+${row("kWh registrati",num(sum(w,r=>r.kwh),2))}${row("Prezzo medio €/kWh",w.length?eur(sum(w,r=>r.costo)/sum(w,r=>r.kwh),3):"—")}
+${row("Costo per 100 km",okm?eur(sum(o,x=>x.ev)/okm*100):"—")}${row("Differenza col diesel",okm?esito(sum(o,x=>x.diff)):"—")}</div>`;
+  }
+  return h+`<div class="mut">Diesel di paragone: 5,2 l/100 km, solo carburante. Batteria ë-C4 X: 46 kWh utili.</div>`;
+}
+function viewBackup(){
+  return `<h1>Backup</h1><div class="card"><div class="mut">Copia il testo e salvalo nelle Note o mandalo per email a te stesso.</div>
+<textarea id="out" readonly>${JSON.stringify(db)}</textarea><button id="copia">Copia backup</button><div id="msg" class="mut"></div></div>
+<div class="card"><b>Ripristina</b><textarea id="in" placeholder="Incolla qui il backup"></textarea><div class="err" id="err"></div><button class="sec" id="ripristina">Sostituisci i dati con questo backup</button></div>`;
+}
+/* ---- Grafico mensile ---- */
+const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
+const METRICHE={spesa:["Spesa","€ pagati nel mese"],risp:["Risparmio","€ rispetto al diesel (sotto zero = spesa in più)"],cento:["€/100 km","costo elettrico per 100 km"]};
+let metrica="spesa", annoA=null, annoB=null, serie={};
+function mensili(){
+  const m={}, get=k=>m[k]||(m[k]={n:0,casa:0,pub:0,km:0,ev:0,diff:0});
+  for(const o of compute(db.list)){
+    const r=o.r, x=get(r.data.slice(0,7)); x.n++; x[r.luogo==="casa"?"casa":"pub"]+=r.costo;
+    if(o.km!==undefined){x.km+=o.km;x.ev+=o.ev;x.diff+=o.diff}
+  }
+  return m;
+}
+function valore(m,k){
+  const keys=Object.keys(m).sort(); if(!keys.length||k<keys[0]||k>keys.at(-1))return null;
+  const x=m[k];
+  if(metrica==="spesa")return x?x.casa+x.pub:0;
+  if(!x||!x.km)return null;
+  return metrica==="risp"?x.diff:x.ev/x.km*100;
+}
+const chiave=(a,i)=>a+"-"+String(i+1).padStart(2,"0");
+function anni(){
+  const y=db.list.map(r=>+r.data.slice(0,4)); if(db.start)y.push(+db.start.data.slice(0,4));
+  const now=+oggi().slice(0,4), lo=Math.min(now,...y), hi=Math.max(now,...y);
+  return Array.from({length:hi-lo+1},(_,i)=>lo+i);
+}
+/* series: [{nome,cls,vals}] ; boxes: anni scritti sotto, uno ogni 12 mesi */
+function disegna(series,boxes,mw){
+  const all=series.flatMap(s=>s.vals).filter(v=>v!==null);
+  let lo=Math.min(0,...all), hi=Math.max(0,...all); if(lo===hi)hi=lo+10;
+  const raw=(hi-lo)/4, p=10**Math.floor(Math.log10(raw)), step=[1,2,5,10].map(f=>f*p).find(f=>f>=raw);
+  lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const H=250, top=10, bot=190, w=mw*12*boxes.length, y=v=>bot-(v-lo)/(hi-lo)*(bot-top), x=i=>(i+.5)*mw;
+  let ax="", g="";
+  for(let v=lo;v<=hi+step/2;v+=step){
+    ax+=`<text x="40" y="${y(v)+4}" text-anchor="end">${num(v,2)}</text>`;
+    g+=`<line class="${Math.abs(v)<step/2?"zero":"grid"}" x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}"/>`;
+  }
+  boxes.forEach((a,j)=>{
+    for(let i=0;i<12;i++){const c=x(j*12+i);g+=`<line class="zero" x1="${c}" x2="${c}" y1="${bot}" y2="${bot+5}"/><text x="${c}" y="${bot+19}" text-anchor="middle">${MESI[i]}</text>`}
+    const c=(j*12+6)*mw;
+    if(a!==null)g+=`<rect class="anno" x="${c-28}" y="${bot+29}" width="56" height="22" rx="6"/><text class="forte" x="${c}" y="${bot+45}" text-anchor="middle">${a}</text>`;
+    if(j)g+=`<line class="sep" x1="${j*12*mw}" x2="${j*12*mw}" y1="${top}" y2="${H}"/>`;
+  });
+  for(const s of series){
+    let d="", pen="M";
+    s.vals.forEach((v,i)=>{if(v===null)return; d+=pen+x(i)+" "+y(v); pen="L"});
+    g+=`<path class="linea ${s.cls}" d="${d}"/>`+s.vals.map((v,i)=>v===null?"":`<circle class="punto ${s.cls}" cx="${x(i)}" cy="${y(v)}" r="4.5"/>`).join("");
+  }
+  return `<div class="graf"><svg width="44" height="${H}">${ax}</svg><div class="scorri"><svg width="${w}" height="${H}">${g}
+${Array.from({length:12*boxes.length},(_,i)=>`<rect class="tocco" data-m="${i}" x="${i*mw}" y="0" width="${mw}" height="${bot+25}"/>`).join("")}</svg></div></div>`;
+}
+const fmt=v=>v===null?"—":eur(v);
+function viewGrafico(){
+  const m=mensili(), ys=anni(), mw=Math.max(21,(Math.min(innerWidth,560)-28-30-36)/12);
+  if(!ys.includes(annoA))annoA=ys.at(-1);
+  if(!ys.includes(annoB)||annoB===annoA)annoB=ys.filter(a=>a!==annoA).at(-1)??null;
+  const vals=a=>MESI.map((_,i)=>valore(m,chiave(a,i)));
+  serie={labels:ys.flatMap(a=>MESI.map(n=>n+" "+a)),vals:ys.flatMap(vals)};
+  const scelta=Object.entries(METRICHE).map(([k,[t]])=>`<button data-metrica="${k}" class="${metrica===k?"on":""}">${t}</button>`).join("");
+  let h=`<h1>Grafico</h1><div class="seg tre">${scelta}</div><div class="card" style="margin-top:12px"><b>Andamento</b><div class="mut">${METRICHE[metrica][1]}</div>
+${disegna([{cls:"s1",vals:serie.vals}],ys,mw)}<div class="mut" id="letto">Tocca un mese per leggere il valore.${ys.length>1?" Scorri di lato per gli altri anni.":""}</div></div>`;
+  const sel=(id,v)=>`<select id="${id}">${ys.map(a=>`<option ${a===v?"selected":""}>${a}</option>`).join("")}</select>`;
+  const cmp=annoB!==null, A=vals(annoA), B=cmp?vals(annoB):null;
+  h+=`<div class="card"><b>${cmp?"Confronto tra anni":"Mese per mese"}</b>`;
+  if(cmp)h+=`<div class="seg" style="margin:8px 0">${sel("annoA",annoA)}${sel("annoB",annoB)}</div>
+<div class="leg"><span><i class="s1"></i>${annoA}</span><span><i class="s2"></i>${annoB}</span></div>${disegna([{cls:"s1",vals:A},{cls:"s2",vals:B}],[null],mw)}`;
+  else h+=`<div class="mut">Il confronto tra anni compare quando ci sarà un secondo anno.</div>`;
+  h+=`<table><tr><th>Mese</th><th>${annoA}</th>${cmp?`<th>${annoB}</th>`:""}</tr>${MESI.map((n,i)=>`<tr><td>${n}</td><td>${fmt(A[i])}</td>${cmp?`<td>${fmt(B[i])}</td>`:""}</tr>`).join("")}</table></div><h2>Storico per anno</h2>`;
+  for(const a of [...ys].reverse()){
+    const x=Object.entries(m).filter(([k])=>k.startsWith(a+"-")).map(e=>e[1]); if(!x.length)continue;
+    const km=sum(x,v=>v.km), casa=sum(x,v=>v.casa), pub=sum(x,v=>v.pub);
+    h+=`<div class="card"><b>${a}</b>${row("Ricariche",sum(x,v=>v.n))}${row("Km confrontati",num(km)+" km")}${row("Pagato a casa",eur(casa))}${row("Pagato alle colonnine",eur(pub))}${row("Pagato in totale",eur(casa+pub))}${row("Rispetto al diesel",km?esito(sum(x,v=>v.diff)):"—")}</div>`;
+  }
+  return h+`<div class="mut">Ogni ricarica, con i km fatti fino alla successiva, conta nel mese in cui l'hai fatta.</div>`;
+}
+const $=id=>document.getElementById(id);
+function render(){
+  $("app").innerHTML=(memOnly?`<div class="card err">Attenzione: i dati NON vengono salvati (memoria del browser bloccata o dati illeggibili). Apri la pagina dal suo indirizzo web, non in anteprima né in navigazione privata.</div>`:"")
+    +({nuova:viewNuova,storico:viewStorico,totali:viewTotali,grafico:viewGrafico,backup:viewBackup})[tab]();
+  $("nav").innerHTML=[["nuova","Ricarica"],["storico","Storico"],["totali","Totali"],["grafico","Grafico"],["backup","Backup"]].map(([k,t])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${t}</button>`).join("");
+  document.querySelectorAll(".graf .scorri").forEach(el=>{
+    const n=el.firstElementChild.width.baseVal.value; if(n<=el.clientWidth*1.2)return;
+    const last=db.list.map(r=>r.data).sort().at(-1)||oggi();
+    el.scrollLeft=(+last.slice(0,4)-anni()[0])*n/anni().length;
+  });
+}
+const val=id=>{const s=$(id).value.trim().replace(",",".");return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const fail=m=>{$("err").textContent=m};
+
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="f0"){
+    const p={data:$("data").value,km:val("km"),p0:val("p0"),a0:val("a0")};
+    if(!p.data||[p.km,p.p0,p.a0].some(isNaN))return fail("Compila tutti i campi con numeri (senza punti delle migliaia).");
+    if(p.p0>100)return fail("La batteria va da 0 a 100.");
+    const max=Math.max(0,...db.list.map(r=>r.km));
+    if(db.start&&p.km<db.start.km)return fail("I km sono inferiori a quelli di partenza ("+num(db.start.km)+").");
+    if(p.km<max)return fail("I km sono inferiori all'ultima ricarica ("+num(max)+").");
+    db.pending=p;
+  }else if(e.target.id==="fs"){
+    const st={data:$("sdata").value,km:val("skm"),p:val("sp")};
+    if(!st.data||isNaN(st.km)||!(st.p<=100))return fail("Compila data, km e batteria (0-100).");
+    const kms=db.list.map(r=>r.km).concat(db.pending?[db.pending.km]:[]);
+    if(kms.length&&st.km>Math.min(...kms))return fail("I km di partenza superano quelli della prima ricarica ("+num(Math.min(...kms))+").");
+    db.start=st;
+  }else{
+    const p=db.pending, r={...p,id:Date.now().toString(36),p1:val("p1"),a1:val("a1"),costo:0,kwh:null,luogo:$("luogo").value,gas:0};
+    if([r.p1,r.a1].some(isNaN))return fail("Compila batteria e autonomia.");
+    if(r.p1>100||r.p1<=r.p0)return fail("La batteria finale deve essere tra "+num(r.p0,1)+" e 100, maggiore di quella iniziale.");
+    if(!r.luogo)return fail("Scegli casa o pubblica.");
+    if(r.luogo==="casa"){
+      r.kwh=val("kwhC"); r.prezzo=val("prezzo");
+      if(!(r.kwh>0))return fail("Inserisci i kWh letti dalla wallbox.");
+      if(!(r.prezzo>=0&&r.prezzo<3))return fail("Inserisci il prezzo in €/kWh (es. 0,29).");
+      r.costo=r.kwh*r.prezzo;
+    }else{
+      r.costo=val("costo"); if(isNaN(r.costo))return fail("Inserisci il costo pagato.");
+      if($("kwh").value.trim()){r.kwh=val("kwh"); if(isNaN(r.kwh))return fail("kWh non validi.");}
+    }
+    const inBatt=(r.p1-r.p0)*UTILI/100;
+    if(r.kwh!==null&&(r.kwh<inBatt*0.95||r.kwh>inBatt*1.4)&&!confirm("Hai indicato "+num(r.kwh,2)+" kWh, ma in batteria ne risultano circa "+num(inBatt,1)+". Salvare comunque?"))return;
+    r.gas=$("gas").value.trim()?val("gas"):lastGas();
+    if(!(r.gas>0.5&&r.gas<5))return fail("Inserisci il prezzo del gasolio in €/litro (es. 1,689).");
+    db.list.push(r); db.pending=null; tab="storico";
+  }
+  save(); render(); scrollTo(0,0);
+});
+document.addEventListener("input",e=>{
+  if(e.target.id!=="kwhC"&&e.target.id!=="prezzo")return;
+  const c=val("kwhC")*val("prezzo"); $("calc").textContent=isNaN(c)?"—":eur(c);
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="annoA"){annoA=+e.target.value;render()}
+  if(e.target.id==="annoB"){annoB=+e.target.value;render()}
+});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest(".tocco");
+  if(t){
+    const card=t.closest(".card"), i=+t.dataset.m, letto=$("letto");
+    if(card.contains(letto))letto.textContent=serie.labels[i]+": "+fmt(serie.vals[i]);
+    return;
+  }
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0)}
+  else if(b.dataset.metrica){metrica=b.dataset.metrica;const y=scrollY;render();scrollTo(0,y)}
+  else if(b.dataset.luogo){$("luogo").value=b.dataset.luogo;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("boxCasa").hidden=b.dataset.luogo!=="casa";$("boxPub").hidden=b.dataset.luogo!=="pubblica"}
+  else if(b.id==="annulla"){if(confirm("Annullare la ricarica in corso?")){db.pending=null;save();render()}}
+  else if(b.dataset.id){delId=b.dataset.id;$("dlg").showModal()}
+  else if(b.dataset.del!==undefined){
+    $("dlg").close(); if(!b.dataset.del)return;
+    const l=compute(db.list).map(o=>o.r), i=l.findIndex(r=>r.id===delId);
+    if(i>0){ if(b.dataset.del==="vera")l[i-1].gap=true; else if(l[i].gap)l[i-1].gap=true; }
+    db.list=db.list.filter(r=>r.id!==delId); save(); render();
+  }
+  else if(b.id==="copia"){
+    try{await navigator.clipboard.writeText($("out").value)}catch(_){$("out").select();document.execCommand("copy")}
+    $("msg").textContent="Copiato. Incollalo nelle Note per conservarlo.";
+  }
+  else if(b.id==="ripristina"){
+    let d; try{d=JSON.parse($("in").value)}catch(_){}
+    if(!valid(d))return fail("Backup non valido o incompleto.");
+    if(!confirm("Sostituire tutti i dati attuali ("+db.list.length+" ricariche) con il backup ("+d.list.length+")?"))return;
+    db=d; memOnly=false; save(); tab="storico"; render();
+  }
+});
+/* Android: manifest generato al volo, serve un indirizzo http(s) */
+if(location.protocol.startsWith("http")){
+  const icon=document.querySelector("link[rel=icon]").href, m=document.createElement("link");
+  m.rel="manifest"; m.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"Ricariche",short_name:"Ricariche",start_url:location.href.split("#")[0],display:"standalone",background_color:"#0b6e4f",theme_color:"#0b6e4f",icons:[{src:icon,sizes:"192x192",type:"image/png"}]}));
+  document.head.appendChild(m);
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+render();
+</script>
+</body>
+</html>

@@ -1,341 +1,2555 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ricariche">
-<meta name="theme-color" content="#0b6e4f">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADv0lEQVR4Xu3cQVIbSRRFUeMp3hu9EnotvZNenBfQQciBsUBSVb2s6sr/z5kjJjdeJhkhnp5fX77BVt+3/iC8ERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBERHQAD//+XfAp8xJQKnO9fheGCkLFGk+PxYooh4BjfHj77/GfNCEHGEbmZ8LARER0Bbm552AVlPPRwIiIqB1zM8VAa2gns8ERERAS92an86viN6BlnJ43WKBiAjoMfNzh4AeUM99AiIioHvMz0MCIiKgm8zPEgL6mnoWElCk+TO0l2jzk7JA1xxeqwiIiID+YH7WEtBv6tlAQEQE9Iv52UZAb9SzmYC284roIdH8pCwQke4Buf2EWgeknlzrgMj1Dcj8DNE0IPWM0jQgRukY0JD58Yp40S6gIfXwrl1AjNUrIPMzXKOA1LOHRgGxhy4BmZ+ddAmInbQIyPzsp35A6tlV/YD24Bm6y0Oi+dlb5QVSzwEqB8QBnp5fXw74NccrNj+nvXXVXCD1HKZmQBymYEDm50jVAlLPwaoFxMFKBWR+jlcqoEpO+3f7lToBFZufWRQJqFg9s8xPx6/1nN9E9RQJqNL8zFVPhYAq1TOjInegGqabn+kXqNL8zFjP3AFVqmdejrBTmHR+Jl6gSvMzbz2zBlSpntk5wv5nU8/PlAtUaX5mr2fKgDiVyY4w83M2MwWknhOaKSBOaJqAzM85zRGQek5rjoA4rQkCMj9nVvafKyR2SrbAs+FnEywQZyaga+ZnFQEdoeThdSGg3RWuR0CkLNC+as+PBdr3Bl2+HgGRcoTtpcP8WKC9NKlHQKQcYb+NeoPuMz8WaLxW9QiIlCNspG7zY4FGaliPgMbfoLtxhI3Rc34s0Bht6xEQKUdYqvP8WKBfNr9BN69HQKQcYduZHwu0nXouLNAW6nknoO03aCzQFubnIwu0jnquCIiIgFYwP591D2j5G7R6vtQ9IEICWsT83CKgx9Rzh4CItA5oyQ3a/NzXOqCH1POQgIgI6Cbzs4SAvqaehfoGtOQGzUN9A7rD/CwnoGvqWUVARAT0B/OzVtOAvrxBq2eDpgF9pp5tBEREQG/Mz2YCUk+kY0DeoAfqGNBHDq9Q64DUk2sdELm+AZmfIdoFdLlBq2eUdgExVseAzM9AT8+vLwM/jm46LhADCYiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiMh/tFXP0q7SMP4AAAAASUVORK5CYII=">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADv0lEQVR4Xu3cQVIbSRRFUeMp3hu9EnotvZNenBfQQciBsUBSVb2s6sr/z5kjJjdeJhkhnp5fX77BVt+3/iC8ERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBERHQAD//+XfAp8xJQKnO9fheGCkLFGk+PxYooh4BjfHj77/GfNCEHGEbmZ8LARER0Bbm552AVlPPRwIiIqB1zM8VAa2gns8ERERAS92an86viN6BlnJ43WKBiAjoMfNzh4AeUM99AiIioHvMz0MCIiKgm8zPEgL6mnoWElCk+TO0l2jzk7JA1xxeqwiIiID+YH7WEtBv6tlAQEQE9Iv52UZAb9SzmYC284roIdH8pCwQke4Buf2EWgeknlzrgMj1Dcj8DNE0IPWM0jQgRukY0JD58Yp40S6gIfXwrl1AjNUrIPMzXKOA1LOHRgGxhy4BmZ+ddAmInbQIyPzsp35A6tlV/YD24Bm6y0Oi+dlb5QVSzwEqB8QBnp5fXw74NccrNj+nvXXVXCD1HKZmQBymYEDm50jVAlLPwaoFxMFKBWR+jlcqoEpO+3f7lToBFZufWRQJqFg9s8xPx6/1nN9E9RQJqNL8zFVPhYAq1TOjInegGqabn+kXqNL8zFjP3AFVqmdejrBTmHR+Jl6gSvMzbz2zBlSpntk5wv5nU8/PlAtUaX5mr2fKgDiVyY4w83M2MwWknhOaKSBOaJqAzM85zRGQek5rjoA4rQkCMj9nVvafKyR2SrbAs+FnEywQZyaga+ZnFQEdoeThdSGg3RWuR0CkLNC+as+PBdr3Bl2+HgGRcoTtpcP8WKC9NKlHQKQcYb+NeoPuMz8WaLxW9QiIlCNspG7zY4FGaliPgMbfoLtxhI3Rc34s0Bht6xEQKUdYqvP8WKBfNr9BN69HQKQcYduZHwu0nXouLNAW6nknoO03aCzQFubnIwu0jnquCIiIgFYwP591D2j5G7R6vtQ9IEICWsT83CKgx9Rzh4CItA5oyQ3a/NzXOqCH1POQgIgI6Cbzs4SAvqaehfoGtOQGzUN9A7rD/CwnoGvqWUVARAT0B/OzVtOAvrxBq2eDpgF9pp5tBEREQG/Mz2YCUk+kY0DeoAfqGNBHDq9Q64DUk2sdELm+AZmfIdoFdLlBq2eUdgExVseAzM9AT8+vLwM/jm46LhADCYiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiMh/tFXP0q7SMP4AAAAASUVORK5CYII=">
-<title>Ricariche</title>
-<style>
-:root{--bg:#f3f5f4;--card:#fff;--fg:#15201c;--mut:#5d6b66;--line:#d8dfdc;--acc:#0b6e4f;--good:#0a7a3f;--bad:#c02b2b}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1513;--card:#1a2320;--fg:#eef3f1;--mut:#9fada8;--line:#2e3b36;--acc:#13936b;--good:#4cd68a;--bad:#ff7b72}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 -apple-system,system-ui,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
-main{max-width:560px;margin:auto;padding:14px}
-h1{font-size:24px;margin:6px 0 12px}h2{font-size:18px;margin:20px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-label{display:block;margin:12px 0 4px;font-weight:600}
-input,textarea{width:100%;font:inherit;font-size:19px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
-input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px}
-textarea{font-size:16px;height:130px;font-family:monospace}
-button{font:inherit;font-weight:700;min-height:56px;width:100%;border-radius:14px;border:0;background:var(--acc);color:#fff;margin-top:14px;padding:10px}
-button.sec{background:transparent;color:var(--fg);border:2px solid var(--line)}
-button.del{background:transparent;color:var(--bad);border:2px solid var(--line)}
-.seg{display:flex;gap:10px}.seg button{margin:0}.seg button:not(.on){background:transparent;color:var(--fg);border:2px solid var(--line)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:6px}
-nav button{margin:0;background:transparent;color:var(--mut);font-size:13px;padding:6px 0;min-width:0}
-nav button.on{background:var(--acc);color:#fff}
-.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.row span{color:var(--mut)}.row b{text-align:right;white-space:nowrap}
-.big{font-size:34px;font-weight:800}.good{color:var(--good)}.bad{color:var(--bad)}.mut{color:var(--mut);font-size:15px}
-.err{color:var(--bad);font-weight:700;margin-top:10px}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);width:min(92vw,420px)}
-.seg.tre{gap:6px}.seg.tre button{font-size:15px;padding:6px 2px}
-:root{--s1:#2a78d6;--s2:#eb6834}@media (prefers-color-scheme:dark){:root{--s1:#3987e5;--s2:#d95926}}
-.graf{display:flex;margin:10px -4px}.scorri{overflow-x:auto;flex:1;min-width:0}.graf svg{display:block;flex:none}
-.graf text{fill:var(--mut);font-size:10.5px}.graf .forte{fill:var(--fg);font-size:13px;font-weight:700}
-.grid{stroke:var(--line);stroke-width:1;opacity:.6}.zero{stroke:var(--mut);stroke-width:1}.sep{stroke:var(--mut);stroke-dasharray:3 3}
-.anno{fill:none;stroke:var(--mut)}.linea{fill:none;stroke-width:2}.linea.s1{stroke:var(--s1)}.linea.s2{stroke:var(--s2)}
-.punto{stroke:var(--card);stroke-width:2}.punto.s1{fill:var(--s1)}.punto.s2{fill:var(--s2)}.tocco{fill:transparent}
-.leg{display:flex;gap:16px}.leg i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}i.s1{background:var(--s1)}i.s2{background:var(--s2)}
-select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-table{width:100%;border-collapse:collapse}td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#064e3b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ricariche ë-C4 X">
+  <meta name="description" content="Registro personale dei costi di ricarica e del confronto con la precedente auto termica.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23064e3b'/%3E%3Cpath d='M101 18 48 101h35l-12 61 58-88h-37z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23064e3b'/%3E%3Cpath d='M101 18 48 101h35l-12 61 58-88h-37z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>Costi ricarica ë-C4 X</title>
+  <style id="app-style">
+    :root{
+      color-scheme:light dark;
+      --bg:#eef3f0; --surface:#fff; --surface-alt:#e7efea; --text:#14201b;
+      --dim:#5c6d64; --border:#d7e0da; --accent:#07573f; --accent-2:#0a6b4f;
+      --hero:#064e3b; --on-accent:#fff; --warn:#9a4b08; --warn-bg:#fdf0dc;
+      --danger:#b3261e; --danger-bg:#fdecea; --radius:20px;
+      --shadow:0 1px 3px rgba(20,32,27,.07);
+    }
+    @media (prefers-color-scheme:dark){
+      :root{
+        --bg:#0d1512; --surface:#17211c; --surface-alt:#202c26; --text:#eef4f0;
+        --dim:#a7b8ae; --border:#2d3b33; --accent:#15946c; --accent-2:#1d9d74;
+        --hero:#064e3b; --warn:#f0b35e; --warn-bg:#33270f;
+        --danger:#ff8a80; --danger-bg:#3a1714; --shadow:none;
+      }
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    body.modal-open{overflow:hidden}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:disabled{cursor:not-allowed;opacity:.5}
+    .app-shell{min-height:100dvh}
+    main{width:100%;max-width:720px;margin:0 auto;padding:18px 16px calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    h1{font-size:2rem;line-height:1.1;margin:4px 0 18px;letter-spacing:-.02em}
+    h2{font-size:1.28rem;line-height:1.2;margin:0 0 8px}
+    h3{font-size:1.18rem;margin:0 0 8px}
+    p{line-height:1.45}
+    .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+    .stack>*{min-width:0}
+    .card{min-width:0;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .card.warn-card{border-color:var(--warn);background:var(--warn-bg)}
+    .muted{color:var(--dim)}
+    .small{font-size:.9rem}
+    .tnum{font-variant-numeric:tabular-nums}
+    .hero{display:block;width:100%;max-width:100%;min-width:0;text-align:left;border:0;border-radius:var(--radius);background:var(--hero);color:#fff;padding:22px;box-shadow:var(--shadow)}
+    .hero .kicker{display:block;font-weight:650;opacity:.92;line-height:1.35}
+    .hero .big{display:block;font-size:clamp(2.35rem,11vw,3.4rem);font-weight:850;line-height:1.05;margin:10px 0 4px;letter-spacing:-.03em}
+    .hero .big span{font-size:1.25rem;letter-spacing:0}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+    .hero-stat{min-width:0;background:rgba(255,255,255,.14);border-radius:16px;padding:12px}
+    .hero-stat .label{font-size:.9rem;font-weight:650;opacity:.9}
+    .hero-stat .value{font-size:clamp(.95rem,4vw,1.18rem);font-weight:850;white-space:nowrap}
+    .row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:6px 0}
+    .row .label{color:var(--dim);line-height:1.35}
+    .row .value{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .row.strong .value{font-size:1.08rem;font-weight:800}
+    .row .green{color:var(--accent-2)}
+    .btn-primary,.btn-ghost,.btn-danger{
+      width:100%;min-height:56px;border-radius:16px;padding:12px 18px;font-weight:800;
+      display:flex;align-items:center;justify-content:center;gap:9px;text-align:center
+    }
+    .btn-primary{border:0;background:var(--accent);color:var(--on-accent);font-size:1.05rem}
+    .btn-ghost{border:1px solid var(--border);background:var(--surface);color:var(--text)}
+    .btn-danger{border:0;background:var(--danger);color:#fff}
+    @media (prefers-color-scheme:dark){.btn-danger{color:#2b0d0b}}
+    .btn-ghost.danger-text{color:var(--danger)}
+    .segmented{display:flex;gap:10px}
+    .segmented button{
+      flex:1 1 0;min-width:0;min-height:50px;border-radius:16px;border:1px solid var(--border);
+      background:var(--surface);color:var(--text);font-weight:800;padding:10px 8px
+    }
+    .segmented button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .location-picker{display:flex;gap:12px}
+    .location-picker button{
+      flex:1 1 0;min-width:0;min-height:58px;border-radius:16px;border:1px solid var(--border);
+      background:var(--surface);color:var(--text);font-size:1.08rem;font-weight:850;
+      display:flex;align-items:center;justify-content:center;gap:8px
+    }
+    .location-picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .field{margin:0;min-width:0}
+    .field label,.field-label{display:block;font-weight:800;margin-bottom:7px}
+    .input,textarea.input{
+      width:100%;min-width:0;max-width:100%;min-height:54px;border:1px solid var(--border);border-radius:16px;
+      background:var(--surface-alt);color:var(--text);padding:12px 14px;font-size:1.08rem;
+      font-weight:650;outline:none;font-variant-numeric:tabular-nums
+    }
+    textarea.input{min-height:auto;font-size:.92rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;line-height:1.4;resize:vertical}
+    .input:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-2) 22%,transparent)}
+    .hint{font-size:.9rem;color:var(--dim);line-height:1.4;margin:6px 0 0}
+    .form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+    .form-grid>*{min-width:0}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+    .grid-2>*{min-width:0}
+    .form-error{display:none;border-radius:16px;background:var(--danger-bg);color:var(--danger);font-weight:750;padding:13px 15px;line-height:1.4}
+    .form-error.show{display:block}
+    .notice{border-radius:16px;padding:14px 16px;font-weight:750;line-height:1.45}
+    .notice.warn{background:var(--warn-bg);color:var(--warn)}
+    .notice.info{background:var(--surface-alt);color:var(--text)}
+    details{min-width:0;max-width:100%;border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+    summary{min-height:36px;font-weight:850;cursor:pointer;display:flex;align-items:center}
+    details .details-body{margin-top:16px}
+    .bottom-nav{
+      position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);
+      border-top:1px solid var(--border);
+      padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+    }
+    .bottom-nav-inner{max-width:720px;margin:0 auto;display:flex;gap:4px}
+    .bottom-nav button{
+      flex:1;min-width:0;min-height:58px;border:0;border-radius:16px;background:transparent;
+      color:var(--dim);font-size:.8rem;font-weight:800;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:2px;padding:5px 2px
+    }
+    .bottom-nav button[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+    .icon{width:22px;height:22px;flex:0 0 auto}
+    .icon.small-icon{width:19px;height:19px}
+    .badge{display:inline-flex;align-items:center;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:850;padding:4px 10px}
+    .charge-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:1.08rem;margin-bottom:8px}
+    .charge-head .date{font-weight:850}
+    .location-name{font-weight:850;display:inline-flex;align-items:center;gap:6px}
+    .interval{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
+    .actions-2{display:flex;gap:12px;margin-top:16px}
+    .actions-2 button{
+      flex:1 1 0;min-width:0;min-height:50px;border-radius:16px;border:1px solid var(--border);
+      background:var(--surface);color:var(--text);font-weight:800;display:flex;
+      align-items:center;justify-content:center;gap:7px
+    }
+    .actions-2 button.delete{color:var(--danger)}
+    .progress{height:16px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-top:8px}
+    .progress>div{height:100%;background:var(--accent-2);border-radius:999px}
+    .segment-block{border-top:1px solid var(--border);padding:14px 0}
+    .segment-block:first-of-type{border-top:0;padding-top:4px}
+    .chart-wrap{width:100%;overflow:hidden}
+    .chart-svg{display:block;width:100%;height:auto}
+    .chart-svg text{font-family:inherit}
+    .chart-point{cursor:pointer}
+    .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0 2px;font-weight:800}
+    .legend span{display:inline-flex;align-items:center;gap:7px}
+    .dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+    table{width:100%;border-collapse:collapse;table-layout:fixed}
+    th,td{padding:10px 4px;border-bottom:1px solid var(--border);vertical-align:middle}
+    th{text-align:left}
+    td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    thead th{text-align:right;font-weight:850}
+    thead th:first-child{text-align:left}
+    tbody th button{min-height:38px;border:0;background:transparent;color:var(--text);font-weight:750;padding:4px 2px;text-align:left}
+    tr.selected{background:var(--surface-alt)}
+    tfoot th,tfoot td{border-top:2px solid var(--border);border-bottom:0;font-weight:850}
+    tfoot td{color:var(--accent-2)}
+    .file-label{
+      width:100%;min-height:54px;border-radius:16px;border:1px solid var(--border);
+      background:var(--surface);color:var(--text);font-weight:850;display:flex;
+      align-items:center;justify-content:center;gap:9px;cursor:pointer;padding:12px
+    }
+    .file-label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .steps{margin:10px 0 0;padding-left:24px;line-height:1.55}
+    .steps li{margin:5px 0}
+    .toast{
+      position:fixed;left:16px;right:16px;z-index:60;max-width:520px;margin:0 auto;
+      bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:var(--text);color:var(--bg);border-radius:16px;padding:14px 18px;
+      text-align:center;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.22);
+      opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s
+    }
+    .toast.show{opacity:1;transform:none}
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.52);display:flex;
+      align-items:flex-end;justify-content:center
+    }
+    .modal{
+      width:100%;max-width:620px;max-height:92dvh;overflow-y:auto;background:var(--surface);
+      color:var(--text);border-radius:26px 26px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+    }
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+    .modal-head h2{margin:0}
+    .icon-button{
+      width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-alt);
+      color:var(--text);display:flex;align-items:center;justify-content:center;flex:0 0 auto
+    }
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (min-width:640px){
+      main{padding-top:28px}
+      .modal-backdrop{align-items:center;padding:20px}
+      .modal{border-radius:26px;padding-bottom:20px}
+    }
+    @media (max-width:380px){
+      main{padding-left:12px;padding-right:12px}
+      .card,.hero{padding:17px}
+      .grid-2{gap:9px}
+      .input{padding-left:11px;padding-right:11px}
+      .bottom-nav button{font-size:.72rem}
+      .row{gap:12px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+    }
+    @media print{
+      .bottom-nav,.toast{display:none!important}
+      main{padding-bottom:20px}
+      body{background:#fff}
+    }
+  </style>
 </head>
 <body>
-<main id="app"></main>
-<nav id="nav"></nav>
-<dialog id="dlg">
-<b>Eliminare questa ricarica?</b>
-<p class="mut">Se è avvenuta davvero, il confronto del periodo precedente viene escluso: senza di lei il calcolo sarebbe falsato.</p>
-<button data-del="errore">Era un inserimento sbagliato</button>
-<button data-del="vera" class="sec">È avvenuta, eliminala lo stesso</button>
-<button data-del="" class="sec">Annulla</button>
-</dialog>
-<script>
-"use strict";
-const KEY="ricariche-ev-v1", L100=5.2, UTILI=46;
-let db={list:[],pending:null,start:null}, tab="nuova", memOnly=false, delId=null;
-function valid(d){
-  const n=v=>typeof v==="number"&&isFinite(v)&&v>=0, day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
-  const start=r=>r&&day(r.data)&&n(r.km)&&n(r.p0)&&r.p0<=100&&n(r.a0);
-  return !!d&&Array.isArray(d.list)&&d.list.every(r=>start(r)&&typeof r.id==="string"&&/^\w+$/.test(r.id)&&n(r.p1)&&r.p1<=100&&n(r.a1)&&n(r.costo)&&(r.kwh===null||n(r.kwh))&&(r.luogo==="casa"||r.luogo==="pubblica")&&n(r.gas))&&(d.pending===null||start(d.pending))&&(d.start==null||(day(d.start.data)&&n(d.start.km)&&n(d.start.p)&&d.start.p<=100));
-}
-try{const s=localStorage.getItem(KEY); if(s){const d=JSON.parse(s); if(valid(d))db=d; else memOnly=true;}
-  localStorage.setItem(KEY+"-test","1")}catch(e){memOnly=true}
-function save(){ if(memOnly)return; try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){memOnly=true} }
+  <div id="app" class="app-shell"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript><main><section class="card"><h1>Costi ricarica ë-C4 X</h1><p>Per usare questa app serve JavaScript attivo nel browser.</p></section></main></noscript>
+  <script id="app-script">
+  'use strict';
 
-/* Il periodo di una ricarica va dalla sua fine all'inizio della successiva. */
-function compute(list){
-  const l=[...list].sort((a,b)=>a.km-b.km||a.data.localeCompare(b.data));
-  return l.map((r,i)=>{
-    const nx=l[i+1], o={r};
-    if(!nx){o.why="attesa";}
-    else if(r.gap){o.why="Periodo escluso: è stata eliminata una ricarica.";}
-    else{
-      const km=nx.km-r.km, usata=r.p1-nx.p0, agg=r.p1-r.p0;
-      if(km<=0||usata<=0||agg<=0) o.why="Non calcolabile: controlla km e percentuali (o manca una ricarica).";
-      else{o.km=km;o.ev=r.costo*usata/agg;o.ds=km*L100/100*r.gas;o.kwhUso=usata*UTILI/100;o.diff=o.ds-o.ev;}
+  /* ============================================================
+     Costi ricarica ë-C4 X — versione autonoma da singolo index.html
+     Nessuna risorsa esterna, nessun server, nessun account.
+     I dati vivono nel localStorage di questo sito/browser.
+     ============================================================ */
+
+  var STORAGE_KEY = 'costi-ricarica-e-c4-x-index-v1';
+  var MONTH_NAMES = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  var MONTH_SHORT = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+  var YEAR_COLORS = ['#0a6b4f','#2563eb','#b45309','#7c3aed','#be185d','#0e7490','#4d7c0f'];
+
+  function clone(value){ return JSON.parse(JSON.stringify(value)); }
+
+  /* Ricariche fast storiche SENZA contachilometri e senza percentuali:
+     stanno in un registro separato (state.fastCharges) e NON entrano mai
+     in computeInventory/aggregate/monthlyData, quindi sono escluse da
+     FIFO, km, consumo, €/100 km, risparmio, totali principali, grafici,
+     proiezioni e quota rata. Le date singole non sono note: è noto solo
+     il periodo 9–17 dicembre 2026, quindi non viene inventata nessuna data. */
+  function seedFastCharges(){
+    var period = {date:null, dateFrom:'2026-12-09', dateTo:'2026-12-17'};
+    function entry(id,operator,kwh,costEur,priceEurKwh,durationMin){
+      return Object.assign({},period,{
+        id:id, operator:operator, kwh:kwh, costEur:costEur,
+        priceEurKwh:priceEurKwh, durationMin:durationMin, note:null
+      });
     }
-    return o;
-  });
-}
-/* Stima immediata: km di autonomia aggiunti dalla ricarica. */
-function stima(r){const km=r.a1-r.a0; return km>0?{km,diff:km*L100/100*r.gas-r.costo}:null}
+    return [
+      entry('fast-storica-2026-12-tesla-1','Tesla Supercharger',12.54,7.27,0.58,19),
+      entry('fast-storica-2026-12-tesla-2','Tesla Supercharger',12.72,7.37,0.58,30),
+      entry('fast-storica-2026-12-tesla-3','Tesla Supercharger',14.02,9.11,0.65,17),
+      entry('fast-storica-2026-12-altra-1','Altra colonnina fast',6.82,4.23,0.62,null),
+      entry('fast-storica-2026-12-altra-2','Altra colonnina fast',6.82,4.23,0.62,null),
+      entry('fast-storica-2026-12-altra-3','Altra colonnina fast',6.23,3.86,0.62,null),
+      entry('fast-storica-2026-12-altra-4','Altra colonnina fast',4.12,2.56,0.62,null),
+      entry('fast-storica-2026-12-altra-5','Altra colonnina fast',16.20,10.05,0.62,null),
+      entry('fast-storica-2026-12-altra-6','Altra colonnina fast',4.80,2.98,0.62,null)
+    ];
+  }
+  function fastTotals(fastCharges){
+    var list = Array.isArray(fastCharges) ? fastCharges : [];
+    var kwh = list.reduce(function(s,c){ return s + (c.kwh || 0); },0);
+    var paid = list.reduce(function(s,c){ return s + (c.costEur || 0); },0);
+    return {
+      sessions:list.length, kwh:kwh, paid:paid,
+      avgPrice:kwh > 0 ? paid / kwh : null
+    };
+  }
 
-const eur=(v,d=2)=>v.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d})+" €";
-const num=(v,d=0)=>v.toLocaleString("it-IT",{maximumFractionDigits:d});
-const data=s=>s.split("-").reverse().join("/");
-const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
-const esito=v=>v>=0?`<b class="good">Risparmio ${eur(v)}</b>`:`<b class="bad">Spesa in più ${eur(-v)}</b>`;
-const oggi=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const lastGas=()=>db.list.length?[...db.list].sort((a,b)=>a.data.localeCompare(b.data)||a.km-b.km).at(-1).gas:null;
-const field=(id,t,extra="")=>`<label for="${id}">${t}</label><input id="${id}" inputmode="decimal" autocomplete="off" ${extra}>`;
+  function initialState(){
+    return {
+      version: 1,
+      seededAt: new Date().toISOString(),
+      nextId: 5,
+      nextFastId: 1,
+      fastSeeded: true,
+      fastCharges: seedFastCharges(),
+      settings: {
+        batteryKwh: 46.3,
+        dieselConsumptionL100: 5.2,
+        dieselPriceDefaultEurL: 2.11,
+        homePriceDefaultEurKwh: 0.29,
+        monthlyKm: 1500,
+        installmentEur: 248.50,
+        voltageV: 230
+      },
+      charges: [
+        {
+          id: 1, legacyId: 'iniziale-2026-12-23-10422', status: 'completed', location: 'casa',
+          odometerKm: 10422, startDate: '2026-12-23', startAt: null,
+          endDate: '2026-12-23', endAt: null,
+          socStart: 26, rangeStartKm: 60, socEnd: 62, rangeEndKm: 202,
+          kwhInput: 19.65, priceElecEurKwh: 0.29, priceDieselEurL: 2.11,
+          costEur: 5.6985, note: null
+        },
+        {
+          id: 2, legacyId: 'iniziale-2026-12-23-10449', status: 'completed', location: 'casa',
+          odometerKm: 10449, startDate: '2026-12-23', startAt: null,
+          endDate: '2026-12-23', endAt: null,
+          socStart: 53, rangeStartKm: 172, socEnd: 74, rangeEndKm: 262,
+          kwhInput: 11.48, priceElecEurKwh: 0.30, priceDieselEurL: 2.11,
+          costEur: 3.444, note: null
+        },
+        {
+          id: 3, legacyId: 'iniziale-2026-12-24-10460', status: 'completed', location: 'casa',
+          odometerKm: 10460, startDate: '2026-12-24', startAt: null,
+          endDate: '2026-12-24', endAt: null,
+          socStart: 71, rangeStartKm: 250, socEnd: 95, rangeEndKm: 332,
+          kwhInput: 13.6, priceElecEurKwh: 0.30, priceDieselEurL: 2.11,
+          costEur: 4.08, note: null
+        },
+        {
+          id: 4, legacyId: 'iniziale-2026-12-28-10561', status: 'pending', location: null,
+          odometerKm: 10561, startDate: '2026-12-28', startAt: null,
+          endDate: null, endAt: null,
+          socStart: 42, rangeStartKm: 112, socEnd: null, rangeEndKm: null,
+          kwhInput: null, priceElecEurKwh: null, priceDieselEurL: null,
+          costEur: null, note: null
+        }
+      ]
+    };
+  }
 
-function viewNuova(){
-  const p=db.pending;
-  if(!p) return `<h1>Inizio ricarica</h1><form class="card" id="f0">
-<label for="data">Data</label><input id="data" type="date" value="${oggi()}">
-${field("km","Km totali del contachilometri")}${field("p0","Batteria (%)")}${field("a0","Autonomia residua (km)")}
-<div class="err" id="err"></div><button>Salva inizio</button></form>`;
-  const g=lastGas();
-  return `<h1>Fine ricarica</h1><div class="card">${row("Iniziata il",data(p.data))}${row("Contachilometri",num(p.km)+" km")}${row("Partenza",num(p.p0,1)+"% · "+num(p.a0)+" km")}</div>
-<form class="card" id="f1">
-${field("p1","Batteria (%)")}${field("a1","Autonomia (km)")}
-<label>Luogo</label><div class="seg"><button type="button" data-luogo="casa">🏠 Casa</button><button type="button" data-luogo="pubblica">⚡ Pubblica</button></div><input type="hidden" id="luogo">
-<div id="boxCasa" hidden>${field("kwhC","kWh prelevati (dato wallbox)")}${field("prezzo","Prezzo di casa oggi (€/kWh)",'placeholder="es. 0,29"')}<div class="row"><span>Costo calcolato</span><b id="calc">—</b></div></div>
-<div id="boxPub" hidden>${field("costo","Costo della ricarica (€)")}${field("kwh","kWh caricati (facoltativo)")}</div>
-${field("gas","Gasolio oggi (€/litro)",g!==null?`placeholder="vuoto = ${num(g,3)}"`:"")}
-<div class="err" id="err"></div><button>Concludi ricarica</button><button type="button" class="sec" id="annulla">Annulla questa ricarica</button></form>`;
-}
-function viewStorico(){
-  const c=compute(db.list).reverse();
-  if(!c.length) return `<h1>Storico</h1><div class="card">Nessuna ricarica conclusa.</div>`;
-  return `<h1>Storico</h1>`+c.map(({r,...o})=>{
-    let box;
-    if(o.km!==undefined) box=row("Km percorsi dopo",num(o.km)+" km")+row("Costo elettrico di quei km",eur(o.ev))+row("Con il diesel",eur(o.ds))+row("Consumo",num(o.kwhUso/o.km*100,1)+" kWh/100 km")+row("Confronto",esito(o.diff));
-    else if(o.why==="attesa"){const s=stima(r);box=(s?row("Stima su "+num(s.km)+" km di autonomia",esito(s.diff)):"")+`<div class="mut">Il dato reale arriva alla prossima ricarica.</div>`;}
-    else box=`<div class="mut">${o.why}</div>`;
-    return `<div class="card"><b>${data(r.data)} · ${r.luogo==="casa"?"🏠 Casa":"⚡ Pubblica"}</b>
-${row("Pagato",eur(r.costo)+(r.kwh?" · "+num(r.kwh,2)+" kWh":""))}${r.kwh?row("Prezzo elettricità",eur(r.costo/r.kwh,3)+"/kWh"):""}${row("Gasolio",eur(r.gas,3)+"/l")}
-${r.kwh?row("Perdite di ricarica",num(Math.max(0,1-(r.p1-r.p0)*UTILI/100/r.kwh)*100)+"%"):""}${row("Batteria",num(r.p0,1)+"% → "+num(r.p1,1)+"%")}${row("Autonomia",num(r.a0)+" → "+num(r.a1)+" km")}${row("Contachilometri",num(r.km)+" km")}<hr>${box}
-<button class="del" data-id="${r.id}">Elimina</button></div>`}).join("");
-}
-function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
-function formStart(){
-  const s=db.start;
-  return `<form id="fs"><label for="sdata">Data di partenza</label><input id="sdata" type="date" value="${s?s.data:oggi()}">
-${field("skm","Km sul contachilometri",s?`value="${s.km}"`:"")}${field("sp","Batteria (%)",s?`value="${String(s.p).replace(".",",")}"`:"")}
-<div class="err" id="err"></div><button>Salva partenza</button></form>`;
-}
-function viewInizio(){
-  const s=db.start;
-  if(!s) return `<div class="card"><b>Punto di partenza</b><div class="mut">Segna km e batteria da cui inizia il monitoraggio.</div>${formStart()}</div>`;
-  const ult=Math.max(s.km,...db.list.map(r=>r.km),db.pending?db.pending.km:0);
-  const paga=k=>sum(db.list.filter(r=>r.luogo===k),r=>r.costo);
-  const ok=compute(db.list).filter(o=>o.km!==undefined), km=sum(ok,o=>o.km), diff=sum(ok,o=>o.diff);
-  const prima=Math.min(...db.list.map(r=>r.km),db.pending?db.pending.km:Infinity);
-  return `<div class="card"><b>Dal ${data(s.data)}</b>${row("Km di partenza",num(s.km)+" km · "+num(s.p,1)+"%")}${row("Km percorsi finora",num(ult-s.km)+" km")}
-${isFinite(prima)?row("di cui prima della 1ª ricarica",num(prima-s.km)+" km"):""}${row("di cui confrontati",num(km)+" km")}<hr>
-${row("Pagato a casa",eur(paga("casa")))}${row("Pagato alle colonnine",eur(paga("pubblica")))}${row("Pagato in totale",eur(paga("casa")+paga("pubblica")))}<hr>
-${row("Rispetto al diesel",ok.length?esito(diff):"—")}
-<div class="mut">Km aggiornati all'ultima ricarica segnata. Il confronto esclude i km senza una spesa associata.</div>
-<details><summary class="mut" style="padding:12px 0">Modifica partenza</summary>${formStart()}</details></div>`;
-}
-function viewTotali(){
-  const c=compute(db.list), ok=c.filter(o=>o.km!==undefined);
-  const km=sum(ok,o=>o.km), ev=sum(ok,o=>o.ev), ds=sum(ok,o=>o.ds), diff=ds-ev;
-  let h=`<h1>Totali</h1>${viewInizio()}<h2>Confronto sui km misurati</h2><div class="card">${ok.length?`<div class="big ${diff>=0?"good":"bad"}">${eur(Math.abs(diff))}</div><div>${diff>=0?"risparmiati":"spesi in più"} rispetto al diesel</div><hr>
-${row("Km confrontati",num(km)+" km")}${row("Elettrico",eur(ev))}${row("Diesel",eur(ds))}${row("Elettrico per 100 km",eur(ev/km*100))}${row("Diesel per 100 km",eur(ds/km*100))}${row("Consumo auto (dalla batteria)",num(sum(ok,o=>o.kwhUso)/km*100,1)+" kWh/100 km")}`:"Servono almeno due ricariche concluse per il confronto reale."}</div>`;
-  for(const [k,t] of [["casa","🏠 Casa"],["pubblica","⚡ Pubblica"]]){
-    const a=db.list.filter(r=>r.luogo===k), w=a.filter(r=>r.kwh>0), o=ok.filter(x=>x.r.luogo===k), okm=sum(o,x=>x.km);
-    h+=`<div class="card"><h2 style="margin-top:0">${t}</h2>${row("Ricariche",a.length)}${row("Totale pagato",eur(sum(a,r=>r.costo)))}
-${row("kWh registrati",num(sum(w,r=>r.kwh),2))}${row("Prezzo medio €/kWh",w.length?eur(sum(w,r=>r.costo)/sum(w,r=>r.kwh),3):"—")}
-${row("Costo per 100 km",okm?eur(sum(o,x=>x.ev)/okm*100):"—")}${row("Differenza col diesel",okm?esito(sum(o,x=>x.diff)):"—")}</div>`;
-  }
-  return h+`<div class="mut">Diesel di paragone: 5,2 l/100 km, solo carburante. Batteria ë-C4 X: 46 kWh utili.</div>`;
-}
-function viewBackup(){
-  return `<h1>Backup</h1><div class="card"><div class="mut">Copia il testo e salvalo nelle Note o mandalo per email a te stesso.</div>
-<textarea id="out" readonly>${JSON.stringify(db)}</textarea><button id="copia">Copia backup</button><div id="msg" class="mut"></div></div>
-<div class="card"><b>Ripristina</b><textarea id="in" placeholder="Incolla qui il backup"></textarea><div class="err" id="err"></div><button class="sec" id="ripristina">Sostituisci i dati con questo backup</button></div>`;
-}
-/* ---- Grafico mensile ---- */
-const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
-const METRICHE={spesa:["Spesa","€ pagati nel mese"],risp:["Risparmio","€ rispetto al diesel (sotto zero = spesa in più)"],cento:["€/100 km","costo elettrico per 100 km"]};
-let metrica="spesa", annoA=null, annoB=null, serie={};
-function mensili(){
-  const m={}, get=k=>m[k]||(m[k]={n:0,casa:0,pub:0,km:0,ev:0,diff:0});
-  for(const o of compute(db.list)){
-    const r=o.r, x=get(r.data.slice(0,7)); x.n++; x[r.luogo==="casa"?"casa":"pub"]+=r.costo;
-    if(o.km!==undefined){x.km+=o.km;x.ev+=o.ev;x.diff+=o.diff}
-  }
-  return m;
-}
-function valore(m,k){
-  const keys=Object.keys(m).sort(); if(!keys.length||k<keys[0]||k>keys.at(-1))return null;
-  const x=m[k];
-  if(metrica==="spesa")return x?x.casa+x.pub:0;
-  if(!x||!x.km)return null;
-  return metrica==="risp"?x.diff:x.ev/x.km*100;
-}
-const chiave=(a,i)=>a+"-"+String(i+1).padStart(2,"0");
-function anni(){
-  const y=db.list.map(r=>+r.data.slice(0,4)); if(db.start)y.push(+db.start.data.slice(0,4));
-  const now=+oggi().slice(0,4), lo=Math.min(now,...y), hi=Math.max(now,...y);
-  return Array.from({length:hi-lo+1},(_,i)=>lo+i);
-}
-/* series: [{nome,cls,vals}] ; boxes: anni scritti sotto, uno ogni 12 mesi */
-function disegna(series,boxes,mw){
-  const all=series.flatMap(s=>s.vals).filter(v=>v!==null);
-  let lo=Math.min(0,...all), hi=Math.max(0,...all); if(lo===hi)hi=lo+10;
-  const raw=(hi-lo)/4, p=10**Math.floor(Math.log10(raw)), step=[1,2,5,10].map(f=>f*p).find(f=>f>=raw);
-  lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
-  const H=250, top=10, bot=190, w=mw*12*boxes.length, y=v=>bot-(v-lo)/(hi-lo)*(bot-top), x=i=>(i+.5)*mw;
-  let ax="", g="";
-  for(let v=lo;v<=hi+step/2;v+=step){
-    ax+=`<text x="40" y="${y(v)+4}" text-anchor="end">${num(v,2)}</text>`;
-    g+=`<line class="${Math.abs(v)<step/2?"zero":"grid"}" x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}"/>`;
-  }
-  boxes.forEach((a,j)=>{
-    for(let i=0;i<12;i++){const c=x(j*12+i);g+=`<line class="zero" x1="${c}" x2="${c}" y1="${bot}" y2="${bot+5}"/><text x="${c}" y="${bot+19}" text-anchor="middle">${MESI[i]}</text>`}
-    const c=(j*12+6)*mw;
-    if(a!==null)g+=`<rect class="anno" x="${c-28}" y="${bot+29}" width="56" height="22" rx="6"/><text class="forte" x="${c}" y="${bot+45}" text-anchor="middle">${a}</text>`;
-    if(j)g+=`<line class="sep" x1="${j*12*mw}" x2="${j*12*mw}" y1="${top}" y2="${H}"/>`;
-  });
-  for(const s of series){
-    let d="", pen="M";
-    s.vals.forEach((v,i)=>{if(v===null)return; d+=pen+x(i)+" "+y(v); pen="L"});
-    g+=`<path class="linea ${s.cls}" d="${d}"/>`+s.vals.map((v,i)=>v===null?"":`<circle class="punto ${s.cls}" cx="${x(i)}" cy="${y(v)}" r="4.5"/>`).join("");
-  }
-  return `<div class="graf"><svg width="44" height="${H}">${ax}</svg><div class="scorri"><svg width="${w}" height="${H}">${g}
-${Array.from({length:12*boxes.length},(_,i)=>`<rect class="tocco" data-m="${i}" x="${i*mw}" y="0" width="${mw}" height="${bot+25}"/>`).join("")}</svg></div></div>`;
-}
-const fmt=v=>v===null?"—":eur(v);
-function viewGrafico(){
-  const m=mensili(), ys=anni(), mw=Math.max(21,(Math.min(innerWidth,560)-28-30-36)/12);
-  if(!ys.includes(annoA))annoA=ys.at(-1);
-  if(!ys.includes(annoB)||annoB===annoA)annoB=ys.filter(a=>a!==annoA).at(-1)??null;
-  const vals=a=>MESI.map((_,i)=>valore(m,chiave(a,i)));
-  serie={labels:ys.flatMap(a=>MESI.map(n=>n+" "+a)),vals:ys.flatMap(vals)};
-  const scelta=Object.entries(METRICHE).map(([k,[t]])=>`<button data-metrica="${k}" class="${metrica===k?"on":""}">${t}</button>`).join("");
-  let h=`<h1>Grafico</h1><div class="seg tre">${scelta}</div><div class="card" style="margin-top:12px"><b>Andamento</b><div class="mut">${METRICHE[metrica][1]}</div>
-${disegna([{cls:"s1",vals:serie.vals}],ys,mw)}<div class="mut" id="letto">Tocca un mese per leggere il valore.${ys.length>1?" Scorri di lato per gli altri anni.":""}</div></div>`;
-  const sel=(id,v)=>`<select id="${id}">${ys.map(a=>`<option ${a===v?"selected":""}>${a}</option>`).join("")}</select>`;
-  const cmp=annoB!==null, A=vals(annoA), B=cmp?vals(annoB):null;
-  h+=`<div class="card"><b>${cmp?"Confronto tra anni":"Mese per mese"}</b>`;
-  if(cmp)h+=`<div class="seg" style="margin:8px 0">${sel("annoA",annoA)}${sel("annoB",annoB)}</div>
-<div class="leg"><span><i class="s1"></i>${annoA}</span><span><i class="s2"></i>${annoB}</span></div>${disegna([{cls:"s1",vals:A},{cls:"s2",vals:B}],[null],mw)}`;
-  else h+=`<div class="mut">Il confronto tra anni compare quando ci sarà un secondo anno.</div>`;
-  h+=`<table><tr><th>Mese</th><th>${annoA}</th>${cmp?`<th>${annoB}</th>`:""}</tr>${MESI.map((n,i)=>`<tr><td>${n}</td><td>${fmt(A[i])}</td>${cmp?`<td>${fmt(B[i])}</td>`:""}</tr>`).join("")}</table></div><h2>Storico per anno</h2>`;
-  for(const a of [...ys].reverse()){
-    const x=Object.entries(m).filter(([k])=>k.startsWith(a+"-")).map(e=>e[1]); if(!x.length)continue;
-    const km=sum(x,v=>v.km), casa=sum(x,v=>v.casa), pub=sum(x,v=>v.pub);
-    h+=`<div class="card"><b>${a}</b>${row("Ricariche",sum(x,v=>v.n))}${row("Km confrontati",num(km)+" km")}${row("Pagato a casa",eur(casa))}${row("Pagato alle colonnine",eur(pub))}${row("Pagato in totale",eur(casa+pub))}${row("Rispetto al diesel",km?esito(sum(x,v=>v.diff)):"—")}</div>`;
-  }
-  return h+`<div class="mut">Ogni ricarica, con i km fatti fino alla successiva, conta nel mese in cui l'hai fatta.</div>`;
-}
-const $=id=>document.getElementById(id);
-function render(){
-  $("app").innerHTML=(memOnly?`<div class="card err">Attenzione: i dati NON vengono salvati (memoria del browser bloccata o dati illeggibili). Apri la pagina dal suo indirizzo web, non in anteprima né in navigazione privata.</div>`:"")
-    +({nuova:viewNuova,storico:viewStorico,totali:viewTotali,grafico:viewGrafico,backup:viewBackup})[tab]();
-  $("nav").innerHTML=[["nuova","Ricarica"],["storico","Storico"],["totali","Totali"],["grafico","Grafico"],["backup","Backup"]].map(([k,t])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${t}</button>`).join("");
-  document.querySelectorAll(".graf .scorri").forEach(el=>{
-    const n=el.firstElementChild.width.baseVal.value; if(n<=el.clientWidth*1.2)return;
-    const last=db.list.map(r=>r.data).sort().at(-1)||oggi();
-    el.scrollLeft=(+last.slice(0,4)-anni()[0])*n/anni().length;
-  });
-}
-const val=id=>{const s=$(id).value.trim().replace(",",".");return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
-const fail=m=>{$("err").textContent=m};
+  /* ---------- formattazione e lettura numeri ---------- */
+  var eurFmt = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+  var eur3Fmt = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:3,maximumFractionDigits:3});
+  var intFmt = new Intl.NumberFormat('it-IT',{maximumFractionDigits:0});
 
-document.addEventListener("submit",e=>{
-  e.preventDefault();
-  if(e.target.id==="f0"){
-    const p={data:$("data").value,km:val("km"),p0:val("p0"),a0:val("a0")};
-    if(!p.data||[p.km,p.p0,p.a0].some(isNaN))return fail("Compila tutti i campi con numeri (senza punti delle migliaia).");
-    if(p.p0>100)return fail("La batteria va da 0 a 100.");
-    const max=Math.max(0,...db.list.map(r=>r.km));
-    if(db.start&&p.km<db.start.km)return fail("I km sono inferiori a quelli di partenza ("+num(db.start.km)+").");
-    if(p.km<max)return fail("I km sono inferiori all'ultima ricarica ("+num(max)+").");
-    db.pending=p;
-  }else if(e.target.id==="fs"){
-    const st={data:$("sdata").value,km:val("skm"),p:val("sp")};
-    if(!st.data||isNaN(st.km)||!(st.p<=100))return fail("Compila data, km e batteria (0-100).");
-    const kms=db.list.map(r=>r.km).concat(db.pending?[db.pending.km]:[]);
-    if(kms.length&&st.km>Math.min(...kms))return fail("I km di partenza superano quelli della prima ricarica ("+num(Math.min(...kms))+").");
-    db.start=st;
-  }else{
-    const p=db.pending, r={...p,id:Date.now().toString(36),p1:val("p1"),a1:val("a1"),costo:0,kwh:null,luogo:$("luogo").value,gas:0};
-    if([r.p1,r.a1].some(isNaN))return fail("Compila batteria e autonomia.");
-    if(r.p1>100||r.p1<=r.p0)return fail("La batteria finale deve essere tra "+num(r.p0,1)+" e 100, maggiore di quella iniziale.");
-    if(!r.luogo)return fail("Scegli casa o pubblica.");
-    if(r.luogo==="casa"){
-      r.kwh=val("kwhC"); r.prezzo=val("prezzo");
-      if(!(r.kwh>0))return fail("Inserisci i kWh letti dalla wallbox.");
-      if(!(r.prezzo>=0&&r.prezzo<3))return fail("Inserisci il prezzo in €/kWh (es. 0,29).");
-      r.costo=r.kwh*r.prezzo;
-    }else{
-      r.costo=val("costo"); if(isNaN(r.costo))return fail("Inserisci il costo pagato.");
-      if($("kwh").value.trim()){r.kwh=val("kwh"); if(isNaN(r.kwh))return fail("kWh non validi.");}
+  function isNum(v){ return typeof v === 'number' && Number.isFinite(v); }
+  function fmtEur(v){ return isNum(v) ? eurFmt.format(v) : '—'; }
+  function fmtEur3(v){ return isNum(v) ? eur3Fmt.format(v) : '—'; }
+  function fmtNum(v,digits){
+    if(!isNum(v)) return '—';
+    digits = digits == null ? 1 : digits;
+    return new Intl.NumberFormat('it-IT',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(v);
+  }
+  function fmtInt(v){ return isNum(v) ? intFmt.format(Math.round(v)) : '—'; }
+  function fmtPct(v,digits){ return isNum(v) ? fmtNum(v,digits || 0) + '%' : '—'; }
+  function fmtDate(iso){
+    if(!iso) return '—';
+    var p = String(iso).split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso);
+  }
+  function fmtTime(iso){
+    if(!iso) return null;
+    var d = new Date(iso);
+    if(Number.isNaN(d.getTime())) return null;
+    return d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  }
+  function fmtDuration(hours){
+    if(!isNum(hours) || hours < 0) return '—';
+    var totalMin = Math.round(hours * 60);
+    var h = Math.floor(totalMin / 60), m = totalMin % 60;
+    if(h === 0) return m + ' min';
+    return m === 0 ? h + ' h' : h + ' h ' + String(m).padStart(2,'0') + ' min';
+  }
+  function parseNumInput(s){
+    if(s == null) return null;
+    var t = String(s).trim().replace(/\s/g,'').replace(',','.');
+    if(t === '') return null;
+    var v = Number(t);
+    return Number.isFinite(v) ? v : null;
+  }
+  function numToInput(v,digits){
+    if(!isNum(v)) return '';
+    digits = digits == null ? 2 : digits;
+    var s = v.toFixed(digits);
+    if(s.indexOf('.') >= 0) s = s.replace(/0+$/,'').replace(/\.$/,'');
+    return s.replace('.',',');
+  }
+  function escapeHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function toDateInput(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+  function todayLocal(){ return toDateInput(new Date()); }
+  function nowTimeLocal(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function dateTimeToIso(date,time){
+    if(!date || !time) return null;
+    var d = new Date(date + 'T' + time + ':00');
+    return Number.isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  function isoToTimeInput(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? '' : pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function validDateString(s){
+    if(typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0],p[1]-1,p[2]));
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1]-1 && d.getUTCDate() === p[2];
+  }
+
+  /* ---------- valori derivati di una ricarica ---------- */
+  function deriveCharge(c,settings){
+    var deltaSoc = c.socEnd != null ? c.socEnd - c.socStart : null;
+    var gainedKwh = deltaSoc != null ? (deltaSoc / 100) * settings.batteryKwh : null;
+    var lossesPct = gainedKwh != null && c.kwhInput != null && c.kwhInput > 0
+      ? (1 - gainedKwh / c.kwhInput) * 100 : null;
+    var durationH = c.startAt && c.endAt
+      ? (new Date(c.endAt).getTime() - new Date(c.startAt).getTime()) / 3600000 : null;
+    if(durationH != null && (!Number.isFinite(durationH) || durationH < 0)) durationH = null;
+    var avgPowerKw = durationH != null && durationH > 0 && c.kwhInput != null
+      ? c.kwhInput / durationH : null;
+    /* Corrente media calcolata: kWh×1000/(ore×volt). Mai un singolo valore
+       di ampere impostati, che durante la ricarica possono cambiare. */
+    var avgCurrentA = durationH != null && durationH > 0 && c.kwhInput != null && settings.voltageV > 0
+      ? (c.kwhInput * 1000) / (durationH * settings.voltageV) : null;
+    var rangeGainedKm = c.rangeStartKm != null && c.rangeEndKm != null
+      ? c.rangeEndKm - c.rangeStartKm : null;
+    var costPerBatteryKwh = gainedKwh != null && gainedKwh > 0 && c.costEur != null
+      ? c.costEur / gainedKwh : null;
+    return {
+      deltaSoc:deltaSoc, gainedKwh:gainedKwh, lossesPct:lossesPct,
+      durationH:durationH, avgPowerKw:avgPowerKw, avgCurrentA:avgCurrentA,
+      rangeGainedKm:rangeGainedKm, costPerBatteryKwh:costPerBatteryKwh
+    };
+  }
+
+  function sortedCharges(charges){
+    return charges.slice().sort(function(a,b){
+      return a.startDate.localeCompare(b.startDate) || a.odometerKm - b.odometerKm || a.id - b.id;
+    });
+  }
+  function sortedCompleted(charges){
+    return sortedCharges(charges.filter(function(c){ return c.status === 'completed'; }));
+  }
+
+  /* ============================================================
+     Inventario FIFO.
+     Ogni ricarica conclusa aggiunge in magazzino i punti guadagnati
+     con il loro costo. Ogni tratto (fine di una ricarica → inizio
+     della successiva, anche se in corso) consuma prima l'energia
+     comprata prima. Completare la ricarica in corso aggiunge solo
+     il nuovo lotto: il tratto provvisorio non viene contato due volte.
+     Se i dati sono incoerenti, il confronto viene dichiarato non
+     calcolabile invece di mostrare un risparmio apparentemente preciso.
+     ============================================================ */
+  function computeInventory(charges,settings){
+    var sorted = sortedCharges(charges);
+    var issues = [], warnings = [], segments = [], lots = [];
+    var first = sorted[0] || null;
+    var baselineSoc = first ? first.socStart : null;
+    var lastMeasuredSoc = baselineSoc;
+    var pendingIndex = sorted.findIndex(function(c){ return c.status === 'pending'; });
+    if(pendingIndex >= 0 && pendingIndex !== sorted.length - 1){
+      issues.push('Una ricarica conclusa risulta successiva a quella in corso: controlla date e contachilometri nello Storico.');
     }
-    const inBatt=(r.p1-r.p0)*UTILI/100;
-    if(r.kwh!==null&&(r.kwh<inBatt*0.95||r.kwh>inBatt*1.4)&&!confirm("Hai indicato "+num(r.kwh,2)+" kWh, ma in batteria ne risultano circa "+num(inBatt,1)+". Salvare comunque?"))return;
-    r.gas=$("gas").value.trim()?val("gas"):lastGas();
-    if(!(r.gas>0.5&&r.gas<5))return fail("Inserisci il prezzo del gasolio in €/litro (es. 1,689).");
-    db.list.push(r); db.pending=null; tab="storico";
+    var EPS = 1e-9;
+    var prev = null;
+
+    sorted.forEach(function(charge){
+      if(prev){
+        if(prev.status !== 'completed' || prev.socEnd == null){
+          issues.push('Manca la percentuale finale della ricarica del ' + fmtDate(prev.startDate) + ': il tratto successivo non è misurabile.');
+        } else {
+          var km = charge.odometerKm - prev.odometerKm;
+          var socUsed = prev.socEnd - charge.socStart;
+          var provisional = charge.status === 'pending';
+          if(km < 0){
+            issues.push('Il contachilometri scende da ' + fmtInt(prev.odometerKm) + ' a ' + fmtInt(charge.odometerKm) + ' km tra il ' + fmtDate(prev.startDate) + ' e il ' + fmtDate(charge.startDate) + ': uno dei due valori è sbagliato.');
+          }
+          if(socUsed < 0){
+            issues.push('La batteria sale dal ' + fmtInt(prev.socEnd) + '% al ' + fmtInt(charge.socStart) + '% senza una ricarica registrata tra il ' + fmtDate(prev.startDate) + ' e il ' + fmtDate(charge.startDate) + ': manca una ricarica o una percentuale è sbagliata.');
+          }
+          if(prev.endDate && charge.startDate < prev.endDate){
+            issues.push('La ricarica del ' + fmtDate(charge.startDate) + ' inizia prima che finisca quella precedente (' + fmtDate(prev.endDate) + '): controlla le date.');
+          }
+          if(km === 0 && socUsed > 0){
+            warnings.push('Tra il ' + fmtDate(prev.startDate) + ' e il ' + fmtDate(charge.startDate) + ' la batteria è calata di ' + fmtInt(socUsed) + ' punti senza km percorsi (consumo da fermo): il suo costo è incluso nel totale, quindi alza il costo per 100 km.');
+          }
+          if(km > 0 && socUsed === 0){
+            warnings.push('Nel tratto di ' + fmtInt(km) + ' km fino al ' + fmtDate(charge.startDate) + ' la percentuale non è calata: con percentuali intere è un effetto di arrotondamento, il calo emergerà nel tratto successivo.');
+          }
+
+          var allocations = [];
+          var remaining = Math.max(0,socUsed);
+          while(remaining > EPS && lots.length > 0){
+            var lot = lots[0];
+            var take = Math.min(lot.socPoints,remaining);
+            allocations.push({
+              chargeId: lot.chargeId,
+              location: lot.location,
+              socPoints: take,
+              batteryKwh: (take / 100) * settings.batteryKwh,
+              elecCost: take * lot.costPerPoint,
+              wallKwh: lot.wallKwhPerPoint != null ? take * lot.wallKwhPerPoint : null
+            });
+            lot.socPoints -= take;
+            remaining -= take;
+            if(lot.socPoints <= EPS) lots.shift();
+          }
+          var unpricedSocPoints = remaining > EPS ? remaining : 0;
+          if(unpricedSocPoints > 0){
+            issues.push('Nel tratto fino al ' + fmtDate(charge.startDate) + ' (' + fmtInt(Math.max(0,km)) + ' km, batteria ' + fmtInt(prev.socEnd) + '% → ' + fmtInt(charge.socStart) + '%) hai consumato ' + fmtNum(unpricedSocPoints) + ' punti in più dell\u2019energia acquistata registrata sopra il livello iniziale' + (baselineSoc != null ? ' del ' + fmtInt(baselineSoc) + '%' : '') + ': il livello è sceso sotto il punto di partenza o manca una ricarica registrata, quindi il costo di quella parte non è attribuibile.');
+          }
+
+          var elecCost = allocations.reduce(function(s,a){ return s + a.elecCost; },0);
+          var wallKwh = allocations.length > 0 && allocations.every(function(a){ return a.wallKwh != null; })
+            ? allocations.reduce(function(s,a){ return s + a.wallKwh; },0) : null;
+          var batteryKwhUsed = (Math.max(0,socUsed) / 100) * settings.batteryKwh;
+          var dieselPrice = charge.priceDieselEurL != null ? charge.priceDieselEurL
+            : (prev.priceDieselEurL != null ? prev.priceDieselEurL : settings.dieselPriceDefaultEurL);
+          var dieselCost = (Math.max(0,km) * settings.dieselConsumptionL100 * dieselPrice) / 100;
+
+          segments.push({
+            fromChargeId: prev.id,
+            toChargeId: charge.id,
+            fromDate: prev.endDate || prev.startDate,
+            toDate: charge.startDate,
+            monthKey: charge.startDate.slice(0,7),
+            km: km,
+            socFrom: prev.socEnd,
+            socTo: charge.socStart,
+            socUsed: socUsed,
+            batteryKwhUsed: batteryKwhUsed,
+            elecCost: elecCost,
+            dieselCost: dieselCost,
+            saving: dieselCost - elecCost,
+            consumptionBatteryKwh100: km > 0 ? (batteryKwhUsed / km) * 100 : null,
+            wallKwh: wallKwh,
+            provisional: provisional,
+            allocations: allocations,
+            unpricedSocPoints: unpricedSocPoints
+          });
+          lastMeasuredSoc = charge.socStart;
+        }
+      }
+
+      if(charge.status === 'completed'){
+        var gain = charge.socEnd != null ? charge.socEnd - charge.socStart : null;
+        var cost = charge.costEur != null ? charge.costEur
+          : (charge.kwhInput != null && charge.priceElecEurKwh != null
+              ? charge.kwhInput * charge.priceElecEurKwh : null);
+        if(gain == null || gain <= 0){
+          issues.push('La ricarica del ' + fmtDate(charge.startDate) + ' non ha un guadagno di batteria valido (' + fmtInt(charge.socStart) + '% → ' + (charge.socEnd != null ? fmtInt(charge.socEnd) + '%' : 'percentuale finale mancante') + '): correggila nello Storico.');
+        } else if(cost == null || cost < 0){
+          issues.push('La ricarica del ' + fmtDate(charge.startDate) + ' non ha un costo registrato: senza costo non posso attribuire la sua energia ai km.');
+        } else {
+          lots.push({
+            chargeId: charge.id,
+            date: charge.startDate,
+            location: charge.location,
+            socPoints: gain,
+            costPerPoint: cost / gain,
+            wallKwhPerPoint: charge.kwhInput != null && charge.kwhInput > 0 ? charge.kwhInput / gain : null
+          });
+        }
+        if(charge.socEnd != null) lastMeasuredSoc = charge.socEnd;
+      }
+      prev = charge;
+    });
+
+    var inventoryLots = lots.filter(function(l){ return l.socPoints > EPS; }).map(function(l){
+      return {
+        chargeId: l.chargeId, date: l.date, location: l.location,
+        socPoints: l.socPoints, valueEur: l.socPoints * l.costPerPoint
+      };
+    });
+    var inventorySocPoints = inventoryLots.reduce(function(s,l){ return s + l.socPoints; },0);
+    return {
+      segments: segments,
+      provisional: segments.find(function(s){ return s.provisional; }) || null,
+      issues: issues,
+      warnings: warnings,
+      valid: issues.length === 0,
+      baselineSoc: baselineSoc,
+      lastMeasuredSoc: lastMeasuredSoc,
+      inventorySocPoints: inventorySocPoints,
+      inventoryBatteryKwh: (inventorySocPoints / 100) * settings.batteryKwh,
+      inventoryValueEur: inventoryLots.reduce(function(s,l){ return s + l.valueEur; },0),
+      inventoryLots: inventoryLots
+    };
   }
-  save(); render(); scrollTo(0,0);
-});
-document.addEventListener("input",e=>{
-  if(e.target.id!=="kwhC"&&e.target.id!=="prezzo")return;
-  const c=val("kwhC")*val("prezzo"); $("calc").textContent=isNaN(c)?"—":eur(c);
-});
-document.addEventListener("change",e=>{
-  if(e.target.id==="annoA"){annoA=+e.target.value;render()}
-  if(e.target.id==="annoB"){annoB=+e.target.value;render()}
-});
-document.addEventListener("click",async e=>{
-  const t=e.target.closest(".tocco");
-  if(t){
-    const card=t.closest(".card"), i=+t.dataset.m, letto=$("letto");
-    if(card.contains(letto))letto.textContent=serie.labels[i]+": "+fmt(serie.vals[i]);
-    return;
+
+  function aggregate(intervals){
+    var km = intervals.reduce(function(s,i){ return s + i.km; },0);
+    var elecCost = intervals.reduce(function(s,i){ return s + i.elecCost; },0);
+    var dieselCost = intervals.reduce(function(s,i){ return s + i.dieselCost; },0);
+    var batteryKwh = intervals.reduce(function(s,i){ return s + i.batteryKwhUsed; },0);
+    var wallKnown = intervals.length > 0 && intervals.every(function(i){ return i.wallKwh != null || i.km === 0; });
+    var wallKwh = intervals.reduce(function(s,i){ return s + (i.wallKwh || 0); },0);
+    function per100(v){ return km > 0 ? (v / km) * 100 : null; }
+    return {
+      km: km, elecCost: elecCost, dieselCost: dieselCost, saving: dieselCost - elecCost,
+      elecPer100: per100(elecCost), dieselPer100: per100(dieselCost),
+      savingPer100: per100(dieselCost - elecCost),
+      consumptionBatteryKwh100: km > 0 ? (batteryKwh / km) * 100 : null,
+      consumptionWallKwh100: wallKnown && km > 0 ? (wallKwh / km) * 100 : null
+    };
   }
-  const b=e.target.closest("button"); if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0)}
-  else if(b.dataset.metrica){metrica=b.dataset.metrica;const y=scrollY;render();scrollTo(0,y)}
-  else if(b.dataset.luogo){$("luogo").value=b.dataset.luogo;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("boxCasa").hidden=b.dataset.luogo!=="casa";$("boxPub").hidden=b.dataset.luogo!=="pubblica"}
-  else if(b.id==="annulla"){if(confirm("Annullare la ricarica in corso?")){db.pending=null;save();render()}}
-  else if(b.dataset.id){delId=b.dataset.id;$("dlg").showModal()}
-  else if(b.dataset.del!==undefined){
-    $("dlg").close(); if(!b.dataset.del)return;
-    const l=compute(db.list).map(o=>o.r), i=l.findIndex(r=>r.id===delId);
-    if(i>0){ if(b.dataset.del==="vera")l[i-1].gap=true; else if(l[i].gap)l[i-1].gap=true; }
-    db.list=db.list.filter(r=>r.id!==delId); save(); render();
+
+  function locationTotals(charges,intervals,location){
+    var done = sortedCompleted(charges).filter(function(c){
+      return location == null || c.location === location;
+    });
+    var kwh = done.reduce(function(s,c){ return s + (c.kwhInput || 0); },0);
+    var paid = done.reduce(function(s,c){ return s + (c.costEur || 0); },0);
+    var shares;
+    if(location == null){
+      shares = intervals;
+    } else {
+      shares = [];
+      intervals.forEach(function(iv){
+        iv.allocations.filter(function(a){ return a.location === location; }).forEach(function(a){
+          var share = iv.socUsed > 0 ? a.socPoints / iv.socUsed : 0;
+          shares.push({
+            km: iv.km * share,
+            elecCost: a.elecCost,
+            dieselCost: iv.dieselCost * share,
+            batteryKwhUsed: a.batteryKwh,
+            wallKwh: a.wallKwh
+          });
+        });
+      });
+    }
+    return {
+      sessions: done.length, kwh: kwh, paid: paid,
+      avgPrice: kwh > 0 ? paid / kwh : null,
+      agg: aggregate(shares)
+    };
   }
-  else if(b.id==="copia"){
-    try{await navigator.clipboard.writeText($("out").value)}catch(_){$("out").select();document.execCommand("copy")}
-    $("msg").textContent="Copiato. Incollalo nelle Note per conservarlo.";
+
+  /* Spesa = pagato nel mese della ricarica.
+     Risparmio ed €/100 km = costo attribuito FIFO ai tratti che si
+     chiudono in quel mese, provvisorio incluso. */
+  function monthlyData(charges,intervals,comparisonValid){
+    var map = new Map();
+    function ensure(key){
+      var m = map.get(key);
+      if(!m){
+        var p = key.split('-').map(Number);
+        m = {
+          key:key, year:p[0], month:p[1], charges:0, spesa:0, kwh:0,
+          kmConfrontati:0, risparmio:null, elecIntervalCost:0, eurPer100:null
+        };
+        map.set(key,m);
+      }
+      return m;
+    }
+    sortedCompleted(charges).forEach(function(c){
+      var m = ensure(c.startDate.slice(0,7));
+      m.charges += 1;
+      m.spesa += c.costEur || 0;
+      m.kwh += c.kwhInput || 0;
+    });
+    intervals.forEach(function(iv){
+      var m = ensure(iv.monthKey);
+      m.kmConfrontati += iv.km;
+      if(comparisonValid){
+        m.risparmio = (m.risparmio || 0) + iv.saving;
+        m.elecIntervalCost += iv.elecCost;
+      }
+    });
+    map.forEach(function(m){
+      m.eurPer100 = comparisonValid && m.kmConfrontati > 0
+        ? (m.elecIntervalCost / m.kmConfrontati) * 100 : null;
+    });
+    return map;
   }
-  else if(b.id==="ripristina"){
-    let d; try{d=JSON.parse($("in").value)}catch(_){}
-    if(!valid(d))return fail("Backup non valido o incompleto.");
-    if(!confirm("Sostituire tutti i dati attuali ("+db.list.length+" ricariche) con il backup ("+d.list.length+")?"))return;
-    db=d; memOnly=false; save(); tab="storico"; render();
+
+  /* ---------- backup: export / import vecchio e nuovo ---------- */
+  function buildExport(charges,settings,fastCharges){
+    var done = sortedCompleted(charges);
+    var pending = charges.find(function(c){ return c.status === 'pending'; }) || null;
+    return {
+      app: 'costi-ricarica-e-c4-x',
+      version: 3,
+      standaloneIndex: true,
+      exportedAt: new Date().toISOString(),
+      settings: clone(settings),
+      charges: sortedCharges(charges).map(function(c){
+        var copy = clone(c);
+        delete copy.id;
+        return copy;
+      }),
+      /* Registro separato: esportato per intero, ma mai nel computo
+         effettivo (né qui né quando viene reimportato). */
+      fastChargesExcludedFromCalculations: true,
+      fastCharges: clone(Array.isArray(fastCharges) ? fastCharges : []),
+      /* Specchio nel vecchio formato, leggibile anche dalla vecchia app. */
+      list: done.map(function(c){
+        return {
+          data: c.startDate, km: c.odometerKm, p0: c.socStart, a0: c.rangeStartKm,
+          id: c.legacyId || ('charge-' + c.id), p1: c.socEnd, a1: c.rangeEndKm,
+          costo: c.costEur, kwh: c.kwhInput, luogo: c.location,
+          gas: c.priceDieselEurL, prezzo: c.priceElecEurKwh
+        };
+      }),
+      pending: pending ? {
+        data: pending.startDate, km: pending.odometerKm,
+        p0: pending.socStart, a0: pending.rangeStartKm, luogo: pending.location
+      } : null,
+      start: null
+    };
   }
-});
-/* Android: manifest generato al volo, serve un indirizzo http(s) */
-if(location.protocol.startsWith("http")){
-  const icon=document.querySelector("link[rel=icon]").href, m=document.createElement("link");
-  m.rel="manifest"; m.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"Ricariche",short_name:"Ricariche",start_url:location.href.split("#")[0],display:"standalone",background_color:"#0b6e4f",theme_color:"#0b6e4f",icons:[{src:icon,sizes:"192x192",type:"image/png"}]}));
-  document.head.appendChild(m);
-}
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
-render();
-</script>
+
+  function asNumber(v){ return isNum(v) ? v : null; }
+  function asString(v){ return typeof v === 'string' && v !== '' ? v : null; }
+  function checkRange(value,label,min,max,required){
+    if(value == null){
+      if(required) throw new Error('Nel backup manca: ' + label + '.');
+      return null;
+    }
+    if(!isNum(value) || value < min || value > max){
+      throw new Error('Nel backup il valore "' + label + '" non è valido: ' + value + '.');
+    }
+    return value;
+  }
+  function normalizeImportedCharge(raw,index){
+    var status = raw.status === 'pending' ? 'pending' : 'completed';
+    var startDate = asString(raw.startDate);
+    if(!validDateString(startDate)) throw new Error('Una ricarica del backup ha una data di inizio non valida.');
+    var endDate = asString(raw.endDate);
+    if(endDate != null && !validDateString(endDate)) throw new Error('Una ricarica del backup ha una data di fine non valida.');
+    var startAt = asString(raw.startAt);
+    var endAt = asString(raw.endAt);
+    if(startAt && Number.isNaN(new Date(startAt).getTime())) throw new Error('Una ricarica del backup ha un orario di inizio non valido.');
+    if(endAt && Number.isNaN(new Date(endAt).getTime())) throw new Error('Una ricarica del backup ha un orario di fine non valido.');
+    var note = asString(raw.note);
+    if(note && note.length > 500) note = note.slice(0,500);
+    return {
+      id: index + 1,
+      legacyId: asString(raw.legacyId),
+      status: status,
+      location: raw.location === 'casa' || raw.location === 'pubblica' ? raw.location : null,
+      odometerKm: checkRange(asNumber(raw.odometerKm),'contachilometri',0,2000000,true),
+      startDate: startDate,
+      startAt: startAt,
+      endDate: status === 'pending' ? null : endDate,
+      endAt: status === 'pending' ? null : endAt,
+      socStart: checkRange(asNumber(raw.socStart),'percentuale iniziale',0,100,true),
+      rangeStartKm: checkRange(asNumber(raw.rangeStartKm),'autonomia iniziale',0,2000,false),
+      socEnd: status === 'pending' ? null : checkRange(asNumber(raw.socEnd),'percentuale finale',0,100,false),
+      rangeEndKm: status === 'pending' ? null : checkRange(asNumber(raw.rangeEndKm),'autonomia finale',0,2000,false),
+      kwhInput: status === 'pending' ? null : checkRange(asNumber(raw.kwhInput),'kWh immessi',0,500,false),
+      priceElecEurKwh: status === 'pending' ? null : checkRange(asNumber(raw.priceElecEurKwh),'prezzo elettricità',0,10,false),
+      priceDieselEurL: status === 'pending' ? null : checkRange(asNumber(raw.priceDieselEurL),'prezzo gasolio',0,10,false),
+      costEur: status === 'pending' ? null : checkRange(asNumber(raw.costEur),'costo',0,10000,false),
+      note: note
+    };
+  }
+  function normalizeFastCharge(raw,index){
+    if(!raw || typeof raw !== 'object') throw new Error('Una ricarica fast esclusa del backup non è leggibile.');
+    var date = asString(raw.date);
+    var dateFrom = asString(raw.dateFrom);
+    var dateTo = asString(raw.dateTo);
+    if(date != null && !validDateString(date)) throw new Error('Una ricarica fast esclusa ha una data non valida.');
+    if(dateFrom != null && !validDateString(dateFrom)) throw new Error('Una ricarica fast esclusa ha una data di inizio periodo non valida.');
+    if(dateTo != null && !validDateString(dateTo)) throw new Error('Una ricarica fast esclusa ha una data di fine periodo non valida.');
+    var operator = asString(raw.operator);
+    var note = asString(raw.note);
+    return {
+      id: asString(raw.id) || ('fast-importata-' + (index + 1)),
+      operator: operator ? operator.slice(0,80) : 'Colonnina fast',
+      date: date, dateFrom: dateFrom, dateTo: dateTo,
+      kwh: checkRange(asNumber(raw.kwh),'kWh della ricarica fast esclusa',0.01,500,true),
+      costEur: checkRange(asNumber(raw.costEur),'costo della ricarica fast esclusa',0,10000,true),
+      priceEurKwh: checkRange(asNumber(raw.priceEurKwh),'prezzo della ricarica fast esclusa',0,10,false),
+      durationMin: checkRange(asNumber(raw.durationMin),'durata della ricarica fast esclusa',0,10000,false),
+      note: note ? note.slice(0,500) : null
+    };
+  }
+  function normalizeFastCharges(raw){
+    var seen = new Set();
+    var list = [];
+    (Array.isArray(raw) ? raw : []).forEach(function(item,index){
+      var c = normalizeFastCharge(item,index);
+      if(seen.has(c.id)) return; /* mai duplicati, nemmeno da backup ripetuti */
+      seen.add(c.id);
+      list.push(c);
+    });
+    return list;
+  }
+  function normalizeSettings(raw){
+    if(!raw || typeof raw !== 'object') return null;
+    var s = {
+      batteryKwh: asNumber(raw.batteryKwh),
+      dieselConsumptionL100: asNumber(raw.dieselConsumptionL100),
+      dieselPriceDefaultEurL: asNumber(raw.dieselPriceDefaultEurL),
+      homePriceDefaultEurKwh: asNumber(raw.homePriceDefaultEurKwh),
+      monthlyKm: asNumber(raw.monthlyKm),
+      installmentEur: asNumber(raw.installmentEur),
+      voltageV: asNumber(raw.voltageV) == null ? 230 : asNumber(raw.voltageV)
+    };
+    var required = ['batteryKwh','dieselConsumptionL100','dieselPriceDefaultEurL','homePriceDefaultEurKwh','monthlyKm','installmentEur'];
+    for(var i=0;i<required.length;i++){
+      if(s[required[i]] == null) return null;
+    }
+    if(s.batteryKwh <= 0 || s.batteryKwh > 300) throw new Error('Nel backup la capacità della batteria non è valida.');
+    if(s.dieselConsumptionL100 <= 0 || s.dieselConsumptionL100 > 50) throw new Error('Nel backup il consumo della ex auto termica non è valido.');
+    if(s.dieselPriceDefaultEurL < 0 || s.dieselPriceDefaultEurL > 10) throw new Error('Nel backup il prezzo del carburante non è valido.');
+    if(s.homePriceDefaultEurKwh < 0 || s.homePriceDefaultEurKwh > 10) throw new Error('Nel backup il prezzo dell\u2019elettricità non è valido.');
+    if(s.monthlyKm < 0 || s.monthlyKm > 100000) throw new Error('Nel backup i km mensili non sono validi.');
+    if(s.installmentEur < 0 || s.installmentEur > 100000) throw new Error('Nel backup la rata non è valida.');
+    if(s.voltageV <= 0 || s.voltageV > 1000) throw new Error('Nel backup la tensione non è valida.');
+    return s;
+  }
+
+  function parseBackup(text){
+    var raw;
+    try{ raw = JSON.parse(text); }
+    catch(e){ throw new Error('Il testo selezionato non è un backup JSON valido.'); }
+    if(!raw || typeof raw !== 'object' || Array.isArray(raw)){
+      throw new Error('Il backup non contiene dati riconoscibili.');
+    }
+    var charges = [], settings = null, format;
+    /* Backup vecchi (senza registro fast): le nove storiche escluse
+       vengono rimesse. Backup nuovi: si rispetta l'elenco salvato,
+       anche se vuoto perché l'utente le ha eliminate. */
+    var fastCharges = Array.isArray(raw.fastCharges)
+      ? normalizeFastCharges(raw.fastCharges) : seedFastCharges();
+    if(Array.isArray(raw.charges)){
+      format = 'nuovo';
+      raw.charges.forEach(function(item,index){
+        if(!item || typeof item !== 'object') throw new Error('Una ricarica del backup non è leggibile.');
+        charges.push(normalizeImportedCharge(item,index));
+      });
+      settings = normalizeSettings(raw.settings);
+    } else if(Array.isArray(raw.list)){
+      format = 'vecchio';
+      raw.list.forEach(function(item,index){
+        if(!item || typeof item !== 'object') throw new Error('Una ricarica del vecchio backup non è leggibile.');
+        charges.push(normalizeImportedCharge({
+          legacyId: asString(item.id),
+          status: 'completed',
+          location: item.luogo === 'casa' || item.luogo === 'pubblica' ? item.luogo : null,
+          odometerKm: asNumber(item.km),
+          startDate: asString(item.data),
+          startAt: null,
+          endDate: asString(item.data),
+          endAt: null,
+          socStart: asNumber(item.p0),
+          rangeStartKm: asNumber(item.a0),
+          socEnd: asNumber(item.p1),
+          rangeEndKm: asNumber(item.a1),
+          kwhInput: asNumber(item.kwh),
+          priceElecEurKwh: asNumber(item.prezzo),
+          priceDieselEurL: asNumber(item.gas),
+          costEur: asNumber(item.costo),
+          note: null
+        },index));
+      });
+      if(raw.pending && typeof raw.pending === 'object'){
+        var p = raw.pending;
+        if(asString(p.data) && asNumber(p.km) != null && asNumber(p.p0) != null){
+          charges.push(normalizeImportedCharge({
+            legacyId: null, status: 'pending',
+            location: p.luogo === 'casa' || p.luogo === 'pubblica' ? p.luogo : null,
+            odometerKm: asNumber(p.km), startDate: asString(p.data), startAt: null,
+            endDate: null, endAt: null, socStart: asNumber(p.p0),
+            rangeStartKm: asNumber(p.a0), socEnd: null, rangeEndKm: null,
+            kwhInput: null, priceElecEurKwh: null, priceDieselEurL: null,
+            costEur: null, note: null
+          },charges.length));
+        }
+      }
+    } else {
+      throw new Error('Formato non riconosciuto: mi aspetto il backup di questa app o della vecchia app.');
+    }
+    if(charges.filter(function(c){ return c.status === 'pending'; }).length > 1){
+      throw new Error('Il backup contiene più di una ricarica in corso.');
+    }
+    var done = charges.filter(function(c){ return c.status === 'completed'; });
+    var dates = charges.map(function(c){ return c.startDate; }).sort();
+    var fast = fastTotals(fastCharges);
+    return {
+      charges: charges,
+      fastCharges: fastCharges,
+      fastCount: fast.sessions,
+      fastKwh: fast.kwh,
+      fastPaid: fast.paid,
+      settings: settings,
+      completed: done.length,
+      hasPending: charges.some(function(c){ return c.status === 'pending'; }),
+      totalKwh: done.reduce(function(s,c){ return s + (c.kwhInput || 0); },0),
+      totalPaid: done.reduce(function(s,c){ return s + (c.costEur || 0); },0),
+      firstDate: dates[0] || null,
+      lastDate: dates[dates.length - 1] || null,
+      format: format
+    };
+  }
+
+  function buildCsv(charges,settings,intervals,fastCharges){
+    var ivByCharge = new Map(intervals.map(function(i){ return [i.fromChargeId,i]; }));
+    function n(v,digits){
+      digits = digits == null ? 2 : digits;
+      return isNum(v) ? v.toFixed(digits).replace('.',',') : '';
+    }
+    function q(v){
+      var s = String(v == null ? '' : v);
+      return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+    }
+    var header = [
+      'Data inizio','Ora inizio','Data fine','Ora fine','Stato','Luogo',
+      'Contachilometri (km)','Batteria iniziale (%)','Autonomia iniziale (km)',
+      'Batteria finale (%)','Autonomia finale (km)','kWh immessi',
+      'Prezzo elettricità (€/kWh)','Prezzo gasolio (€/l)','Costo (€)',
+      'kWh entrati in batteria (stima)','Perdite stimate (%)','Durata (ore)',
+      'Potenza media (kW)','Corrente media calcolata (A)','Tensione ipotesi (V)','Nota',
+      'Km misurati dopo questa ricarica','Batteria a fine tratto (%)',
+      'Punti batteria consumati nel tratto','Costo elettrico attribuito al tratto FIFO (€)',
+      'Costo diesel del tratto (€)','Risparmio del tratto (€)',
+      'Tratto provvisorio (verso ricarica in corso)','Punti non attribuibili (costo ignoto)'
+    ];
+    var rows = sortedCharges(charges).map(function(c){
+      var d = deriveCharge(c,settings);
+      var iv = ivByCharge.get(c.id);
+      return [
+        fmtDate(c.startDate), fmtTime(c.startAt) || '',
+        c.endDate ? fmtDate(c.endDate) : '', fmtTime(c.endAt) || '',
+        c.status === 'pending' ? 'In corso' : 'Conclusa',
+        c.location === 'casa' ? 'Casa' : (c.location === 'pubblica' ? 'Pubblica' : ''),
+        n(c.odometerKm,0), n(c.socStart,0), n(c.rangeStartKm,0),
+        n(c.socEnd,0), n(c.rangeEndKm,0), n(c.kwhInput),
+        n(c.priceElecEurKwh,3), n(c.priceDieselEurL,3), n(c.costEur),
+        n(d.gainedKwh), n(d.lossesPct,0), n(d.durationH), n(d.avgPowerKw),
+        n(d.avgCurrentA), n(settings.voltageV,0), q(c.note || ''),
+        iv ? n(iv.km,0) : '', iv ? n(iv.socTo,0) : '', iv ? n(iv.socUsed) : '',
+        iv ? n(iv.elecCost) : '', iv ? n(iv.dieselCost) : '', iv ? n(iv.saving) : '',
+        iv ? (iv.provisional ? 'Sì' : 'No') : '', iv ? n(iv.unpricedSocPoints) : ''
+      ].join(';');
+    });
+    var csv = '\uFEFF' + [header.join(';')].concat(rows).join('\r\n');
+    var fast = Array.isArray(fastCharges) ? fastCharges : [];
+    if(fast.length > 0){
+      var ft = fastTotals(fast);
+      csv += '\r\n\r\n' + [
+        'Ricariche fast storiche escluse (fuori da tutti i calcoli effettivi)',
+        ['Operatore','Data o periodo','kWh','Costo (€)','Prezzo (€/kWh)','Durata (min)','Contachilometri','Batteria (%)'].join(';')
+      ].concat(fast.map(function(c){
+        var when = c.date ? fmtDate(c.date)
+          : (c.dateFrom && c.dateTo ? fmtDate(c.dateFrom) + ' - ' + fmtDate(c.dateTo) : '');
+        return [q(c.operator),when,n(c.kwh),n(c.costEur),n(c.priceEurKwh,3),n(c.durationMin,0),'non registrato','non registrata'].join(';');
+      })).concat([
+        ['Totale separato escluso','',n(ft.kwh),n(ft.paid),n(ft.avgPrice,3),'','',''].join(';')
+      ]).join('\r\n');
+    }
+    return csv;
+  }
+
+  /* ---------- stato e persistenza locale ---------- */
+  function validateStoredState(raw){
+    if(!raw || typeof raw !== 'object' || !Array.isArray(raw.charges)) return null;
+    var settings = normalizeSettings(raw.settings);
+    if(!settings) return null;
+    var charges = raw.charges.map(function(item,index){
+      var c = normalizeImportedCharge(item,index);
+      if(isNum(item.id) && item.id > 0) c.id = Math.round(item.id);
+      return c;
+    });
+    if(charges.filter(function(c){ return c.status === 'pending'; }).length > 1) return null;
+    var ids = new Set();
+    charges.forEach(function(c){
+      while(ids.has(c.id)) c.id += 1;
+      ids.add(c.id);
+    });
+    var maxId = charges.reduce(function(m,c){ return Math.max(m,c.id); },0);
+    /* Migrazione una tantum: dati locali salvati prima di questa sezione
+       (nessun fastCharges e nessun fastSeeded) ricevono le nove storiche
+       escluse. Da lì in poi fastSeeded=true: non si duplicano a ogni avvio
+       e se l'utente le elimina restano eliminate. */
+    var fastCharges = Array.isArray(raw.fastCharges)
+      ? normalizeFastCharges(raw.fastCharges)
+      : (raw.fastSeeded === true ? [] : seedFastCharges());
+    return {
+      version: 1,
+      seededAt: asString(raw.seededAt) || new Date().toISOString(),
+      nextId: Math.max(isNum(raw.nextId) ? Math.round(raw.nextId) : 1, maxId + 1),
+      nextFastId: isNum(raw.nextFastId) && raw.nextFastId > 0 ? Math.round(raw.nextFastId) : 1,
+      fastSeeded: true,
+      fastCharges: fastCharges,
+      settings: settings,
+      charges: charges
+    };
+  }
+
+  var storageAvailable = true;
+  var storageCorruptRaw = null;
+  var storageErrorMessage = '';
+
+  function readStoredRaw(){
+    try{
+      return window.localStorage.getItem(STORAGE_KEY);
+    }catch(e){
+      storageAvailable = false;
+      storageErrorMessage = 'Questo browser non consente di salvare i dati in modo permanente in questa pagina.';
+      return null;
+    }
+  }
+
+  function loadState(){
+    var rawText = readStoredRaw();
+    if(rawText != null){
+      try{
+        var rawParsed = JSON.parse(rawText);
+        var parsed = validateStoredState(rawParsed);
+        if(parsed){
+          /* Salva subito la migrazione del registro fast, così le nove
+             storiche compaiono anche con dati locali preesistenti e non
+             vengono reinserite a ogni avvio. */
+          if(!Array.isArray(rawParsed.fastCharges) && rawParsed.fastSeeded !== true){
+            persistState(parsed,true);
+          }
+          return parsed;
+        }
+        throw new Error('Formato locale non valido');
+      }catch(e){
+        /* Non sovrascrivo dati locali illeggibili senza una scelta esplicita. */
+        storageCorruptRaw = rawText;
+        storageErrorMessage = 'I dati salvati in questo browser non sono leggibili. Non li ho sovrascritti: scarica la copia grezza oppure ripristina un backup JSON.';
+        return initialState();
+      }
+    }
+    if(window.__EMBEDDED_STATE__){
+      try{
+        var embedded = validateStoredState(clone(window.__EMBEDDED_STATE__));
+        if(embedded){
+          persistState(embedded,true);
+          return embedded;
+        }
+      }catch(e){ /* si riparte dai dati iniziali dichiarati */ }
+    }
+    var seeded = initialState();
+    persistState(seeded,true);
+    return seeded;
+  }
+
+  function persistState(nextState,force){
+    if(storageCorruptRaw != null && !force) return false;
+    if(!storageAvailable) return false;
+    try{
+      window.localStorage.setItem(STORAGE_KEY,JSON.stringify(nextState));
+      storageErrorMessage = storageCorruptRaw != null ? storageErrorMessage : '';
+      return true;
+    }catch(e){
+      storageAvailable = false;
+      storageErrorMessage = 'Non sono riuscito a salvare nel browser: esporta subito un backup JSON dalla scheda Backup.';
+      return false;
+    }
+  }
+
+  var state = loadState();
+  var ui = {
+    tab: 'ricarica',
+    mode: 'start',
+    filter: 'tutte',
+    metric: 'eur100',
+    selectedMonth: null,
+    confirmAction: null,
+    parsedBackup: null,
+    toastTimer: null
+  };
+
+  function saveAndRender(message){
+    var saved = persistState(state,false);
+    render();
+    if(message) showToast(saved ? message : message + ' Attenzione: salvataggio locale non riuscito, fai un backup JSON.');
+    return saved;
+  }
+  function pendingCharge(){
+    return state.charges.find(function(c){ return c.status === 'pending'; }) || null;
+  }
+  function defaultPriceFor(location){
+    if(location === 'casa') return numToInput(state.settings.homePriceDefaultEurKwh,3);
+    if(location === 'pubblica'){
+      var last = sortedCompleted(state.charges).filter(function(c){
+        return c.location === 'pubblica' && c.priceElecEurKwh != null;
+      }).pop();
+      return last ? numToInput(last.priceElecEurKwh,3) : '';
+    }
+    return '';
+  }
+
+  /* ---------- icone inline ---------- */
+  var ICON_PATHS = {
+    plug: '<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v5"/>',
+    history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+    calculator: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+    chart: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+    backup: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+    zap: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+    pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5L17 3Z"/>',
+    trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>',
+    download: '<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/>',
+    upload: '<path d="M12 16V4m0 0 5 5m-5-5-5 5M4 21h16"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    play: '<path d="m6 4 14 8-14 8V4Z"/>',
+    alert: '<path d="M12 3 2 21h20L12 3ZM12 10v5M12 18h.01"/>'
+  };
+  function icon(name,small){
+    return '<svg class="icon' + (small ? ' small-icon' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || '') + '</svg>';
+  }
+
+  function row(label,value,strong,green){
+    return '<div class="row' + (strong ? ' strong' : '') + '"><span class="label">' + escapeHtml(label) +
+      '</span><span class="value' + (green ? ' green' : '') + '">' + value + '</span></div>';
+  }
+  function numField(id,name,label,value,placeholder,hint){
+    return '<div class="field"><label for="' + id + '">' + escapeHtml(label) + '</label>' +
+      '<input class="input" id="' + id + '" name="' + name + '" type="text" inputmode="decimal" autocomplete="off" value="' +
+      escapeHtml(value == null ? '' : value) + '" placeholder="' + escapeHtml(placeholder || '') + '" aria-label="' + escapeHtml(label) + '">' +
+      (hint ? '<p class="hint">' + escapeHtml(hint) + '</p>' : '') + '</div>';
+  }
+  function dateTimeFields(prefix,dateName,timeName,dateLabel,timeLabel,dateValue,timeValue,timeHint){
+    return '<div class="grid-2">' +
+      '<div class="field"><label for="' + prefix + '-date">' + escapeHtml(dateLabel) + '</label>' +
+      '<input class="input" id="' + prefix + '-date" name="' + dateName + '" type="date" value="' + escapeHtml(dateValue || '') + '" aria-label="' + escapeHtml(dateLabel) + '"></div>' +
+      '<div class="field"><label for="' + prefix + '-time">' + escapeHtml(timeLabel) + '</label>' +
+      '<input class="input" id="' + prefix + '-time" name="' + timeName + '" type="time" value="' + escapeHtml(timeValue || '') + '" aria-label="' + escapeHtml(timeLabel) + '">' +
+      (timeHint ? '<p class="hint">' + escapeHtml(timeHint) + '</p>' : '') + '</div></div>';
+  }
+  function locationPicker(value){
+    function btn(loc,label,iconName){
+      return '<button type="button" data-action="pick-location" data-location="' + loc +
+        '" aria-label="Luogo: ' + label + '" aria-pressed="' + (value === loc ? 'true' : 'false') + '">' +
+        icon(iconName,true) + label + '</button>';
+    }
+    return '<div class="field"><span class="field-label">Luogo</span>' +
+      '<input type="hidden" name="location" value="' + escapeHtml(value || '') + '">' +
+      '<div class="location-picker">' + btn('casa','Casa','home') + btn('pubblica','Pubblica','zap') + '</div></div>';
+  }
+  function noteField(prefix,value){
+    return '<div class="field"><label for="' + prefix + '-note">Nota (facoltativa)</label>' +
+      '<input class="input" id="' + prefix + '-note" name="note" type="text" autocomplete="off" maxlength="500" value="' +
+      escapeHtml(value || '') + '" placeholder="es. alzato a 11 A dopo cena" aria-label="Nota facoltativa">' +
+      '<p class="hint">Se durante la ricarica hai cambiato gli ampere, puoi annotarlo qui: la corrente media viene calcolata dai kWh e dalla durata.</p></div>';
+  }
+  function endFields(prefix,values){
+    var kwh = parseNumInput(values.kwh);
+    var price = parseNumInput(values.price);
+    var autoCost = kwh != null && price != null ? kwh * price : null;
+    return '<div class="grid-2">' +
+        numField(prefix+'-soc-end','socEnd','Batteria finale (%)',values.socEnd,'es. 80') +
+        numField(prefix+'-range-end','rangeEnd','Autonomia finale (km)',values.rangeEnd,'es. 262') +
+      '</div>' +
+      numField(prefix+'-kwh','kwh','kWh immessi (wallbox/colonnina)',values.kwh,'es. 11,48',
+        'È l\u2019energia misurata dalla wallbox o dalla colonnina: quella che paghi davvero.') +
+      '<div class="grid-2">' +
+        numField(prefix+'-price','price','Prezzo elettricità (€/kWh)',values.price,'es. 0,29') +
+        numField(prefix+'-diesel','diesel','Prezzo gasolio (€/l)',values.diesel,'es. 2,11') +
+      '</div>' +
+      '<div class="field"><label for="' + prefix + '-cost">Costo totale (€)</label>' +
+      '<input class="input" id="' + prefix + '-cost" name="cost" type="text" inputmode="decimal" autocomplete="off" value="' +
+      escapeHtml(values.cost || '') + '" placeholder="' + (autoCost != null ? escapeHtml(numToInput(autoCost)) : 'calcolato da solo') +
+      '" aria-label="Costo totale in euro">' +
+      '<p class="hint" data-cost-hint>' + (autoCost != null
+        ? 'Calcolato: ' + fmtEur(autoCost) + ' (kWh × prezzo). Lascia vuoto per usarlo, oppure scrivi un importo diverso se hai pagato altro.'
+        : 'Lascia vuoto: lo calcolo io da kWh × prezzo.') + '</p></div>' +
+      noteField(prefix,values.note);
+  }
+  function formErrorHtml(){ return '<p class="form-error" data-form-error role="alert"></p>'; }
+  function showFormError(form,message){
+    var box = form.querySelector('[data-form-error]');
+    if(box){ box.textContent = message; box.classList.add('show'); box.scrollIntoView({block:'nearest'}); }
+    else showToast(message);
+  }
+
+  function heroHtml(inventory,intervals,clickable){
+    var agg = aggregate(intervals);
+    if(inventory.valid && agg.savingPer100 != null){
+      var positive = agg.savingPer100 >= 0;
+      var inner =
+        '<span class="kicker">' + (positive ? 'Risparmio rispetto al diesel' : 'Differenza rispetto al diesel') +
+        ', sui ' + fmtInt(agg.km) + ' km misurati' +
+        (inventory.provisional ? ' (incluso il tratto provvisorio di ' + fmtInt(inventory.provisional.km) + ' km fino alla ricarica in corso)' : '') +
+        '</span>' +
+        '<span class="big tnum">' + fmtEur(agg.savingPer100) + ' <span>ogni 100 km</span></span>' +
+        '<span class="hero-grid">' +
+          '<span class="hero-stat"><span class="label">Elettrico</span><br><span class="value tnum">' + fmtEur(agg.elecPer100) + '/100 km</span></span>' +
+          '<span class="hero-stat"><span class="label">Diesel</span><br><span class="value tnum">' + fmtEur(agg.dieselPer100) + '/100 km</span></span>' +
+        '</span>';
+      if(clickable){
+        return '<button type="button" class="hero" data-action="go-tab" data-tab="totali" aria-label="Vai ai totali: risparmio per 100 km">' + inner +
+          '<span class="kicker" style="display:block;margin-top:12px">Tocca per i totali</span></button>';
+      }
+      return '<section class="hero">' + inner + '</section>';
+    }
+    if(!inventory.valid){
+      var warn = 'Confronto col diesel non calcolabile in modo affidabile con i dati attuali' +
+        (clickable ? ': tocca qui per vedere il motivo nei Totali.' : '.');
+      if(clickable){
+        return '<button type="button" class="notice warn" data-action="go-tab" data-tab="totali" aria-label="Vai ai totali: confronto col diesel non calcolabile" style="width:100%;text-align:left;border:0">' + warn + '</button>';
+      }
+      return '';
+    }
+    return '';
+  }
+
+  /* ---------- scheda Ricarica ---------- */
+  function startFormHtml(){
+    var last = sortedCompleted(state.charges).pop();
+    return '<section class="card"><h2>' + icon('plug',true) + ' Nuova ricarica</h2>' +
+      '<p class="muted">Segna i valori di partenza: data e ora sono già quelle di adesso, puoi correggerle.</p>' +
+      '<form data-form="start" class="form-grid" novalidate>' +
+        dateTimeFields('start','startDate','startTime','Data di inizio','Ora di inizio',todayLocal(),nowTimeLocal()) +
+        numField('start-odo','odometer','Contachilometri (km)','',last ? 'ultimo registrato: ' + fmtInt(last.odometerKm) : 'es. 10561') +
+        '<div class="grid-2">' +
+          numField('start-soc','socStart','Batteria iniziale (%)','','es. 42') +
+          numField('start-range','rangeStart','Autonomia stimata (km)','','es. 112') +
+        '</div>' +
+        locationPicker('casa') +
+        noteField('start','') +
+        formErrorHtml() +
+        '<button class="btn-primary" type="submit">' + icon('play',true) + 'Inizia ricarica</button>' +
+      '</form></section>';
+  }
+
+  function completeFormHtml(pending){
+    var startTime = fmtTime(pending.startAt);
+    return '<section class="card"><h2>' + icon('plug',true) + ' Ricarica in corso</h2>' +
+      '<p class="muted">Iniziata il ' + fmtDate(pending.startDate) +
+      (startTime ? ' alle ' + startTime : '') + ' a ' + fmtInt(pending.odometerKm) +
+      ' km, batteria al ' + fmtInt(pending.socStart) + '%' +
+      (pending.rangeStartKm != null ? ', autonomia stimata ' + fmtInt(pending.rangeStartKm) + ' km' : '') +
+      '. Quando stacchi, segna i valori finali qui sotto.</p>' +
+      '<form data-form="complete" data-id="' + pending.id + '" data-autoprice="1" class="form-grid" novalidate>' +
+        locationPicker(pending.location) +
+        (pending.location == null
+          ? '<p class="notice warn">Il luogo di questa ricarica non era registrato: selezionalo tu, così i totali Casa/Pubblica restano giusti.</p>'
+          : '') +
+        dateTimeFields('complete-end','endDate','endTime','Data di fine','Ora di fine',todayLocal(),nowTimeLocal()) +
+        endFields('complete',{
+          socEnd:'', rangeEnd:'', kwh:'',
+          price: defaultPriceFor(pending.location),
+          diesel: numToInput(state.settings.dieselPriceDefaultEurL,3),
+          cost:'', note: pending.note || ''
+        }) +
+        '<details><summary>Dati di inizio (modificabili)</summary><div class="details-body form-grid">' +
+          dateTimeFields('complete-start','startDate','startTime','Data di inizio','Ora di inizio',
+            pending.startDate, isoToTimeInput(pending.startAt),
+            pending.startAt ? '' : 'Non era registrata: lasciala vuota se non la ricordi, la durata resterà sconosciuta.') +
+          numField('complete-odo','odometer','Contachilometri (km)',numToInput(pending.odometerKm,0)) +
+          '<div class="grid-2">' +
+            numField('complete-soc-start','socStart','Batteria iniziale (%)',numToInput(pending.socStart,0)) +
+            numField('complete-range-start','rangeStart','Autonomia iniziale (km)',numToInput(pending.rangeStartKm,0)) +
+          '</div>' +
+        '</div></details>' +
+        formErrorHtml() +
+        '<button class="btn-primary" type="submit">Completa ricarica</button>' +
+        '<button class="btn-ghost danger-text" type="button" data-action="cancel-pending" data-id="' + pending.id + '">Annulla questa ricarica in corso</button>' +
+      '</form></section>';
+  }
+
+  function createCompletedFormHtml(){
+    return '<section class="card"><h2>Registra una ricarica già conclusa</h2>' +
+      '<p class="muted">Utile per una ricarica pubblica già fatta: segna valori iniziali e finali in una volta.</p>' +
+      '<form data-form="create-completed" data-autoprice="1" class="form-grid" novalidate>' +
+        locationPicker('casa') +
+        dateTimeFields('create-start','startDate','startTime','Data di inizio','Ora di inizio',todayLocal(),'','Facoltativa: serve per durata e potenza media.') +
+        numField('create-odo','odometer','Contachilometri (km)','','es. 10620') +
+        '<div class="grid-2">' +
+          numField('create-soc-start','socStart','Batteria iniziale (%)','','es. 35') +
+          numField('create-range-start','rangeStart','Autonomia iniziale (km)','','es. 98') +
+        '</div>' +
+        dateTimeFields('create-end','endDate','endTime','Data di fine','Ora di fine',todayLocal(),nowTimeLocal()) +
+        endFields('create',{
+          socEnd:'', rangeEnd:'', kwh:'',
+          price: defaultPriceFor('casa'),
+          diesel: numToInput(state.settings.dieselPriceDefaultEurL,3),
+          cost:'', note:''
+        }) +
+        formErrorHtml() +
+        '<button class="btn-primary" type="submit">Salva ricarica</button>' +
+      '</form></section>';
+  }
+
+  function renderRicarica(inventory,intervals){
+    var pending = pendingCharge();
+    var html = '<h1>Ricarica</h1><div class="stack">';
+    html += heroHtml(inventory,intervals,true);
+    if(pending){
+      html += completeFormHtml(pending);
+    } else {
+      html += '<div class="segmented" role="group" aria-label="Tipo di registrazione">' +
+        '<button type="button" data-action="set-mode" data-mode="start" aria-pressed="' + (ui.mode === 'start') + '">Inizia adesso</button>' +
+        '<button type="button" data-action="set-mode" data-mode="completed" aria-pressed="' + (ui.mode === 'completed') + '">Già conclusa</button>' +
+      '</div>';
+      html += ui.mode === 'start' ? startFormHtml() : createCompletedFormHtml();
+    }
+    return html + '</div>';
+  }
+
+  /* ---------- scheda Storico ---------- */
+  function locationBadge(location){
+    if(location === 'casa') return '<span class="location-name">' + icon('home',true) + 'Casa</span>';
+    if(location === 'pubblica') return '<span class="location-name">' + icon('zap',true) + 'Pubblica</span>';
+    return '<span class="location-name" style="color:var(--warn)">Luogo da scegliere</span>';
+  }
+  function intervalRowsHtml(iv){
+    var unpriced = iv.unpricedSocPoints > 0;
+    var html = '<div class="interval"><p style="font-weight:850;margin:0 0 4px">' +
+      (iv.provisional ? 'Tratto successivo (provvisorio, già nei totali)' : 'Km percorsi dopo questa ricarica') + '</p>';
+    html += row('Km percorsi',fmtInt(iv.km) + ' km');
+    html += row('Batteria',fmtInt(iv.socFrom) + '% → ' + fmtInt(iv.socTo) + '% (−' + fmtInt(iv.socUsed) + ' punti)');
+    html += row('Consumo dalla batteria',iv.consumptionBatteryKwh100 != null ? fmtNum(iv.consumptionBatteryKwh100) + ' kWh/100 km' : '—');
+    html += row(unpriced ? 'Costo elettrico attribuibile (parziale)' : 'Costo elettrico di quei km (FIFO)',fmtEur(iv.elecCost));
+    html += row('Con il diesel sarebbe costato',fmtEur(iv.dieselCost));
+    if(unpriced){
+      html += '<p style="font-weight:750;color:var(--warn)">' + fmtNum(iv.unpricedSocPoints) +
+        ' punti consumati non hanno un costo attribuibile (energia oltre quella acquistata registrata): il confronto di questo tratto non è calcolabile in modo affidabile.</p>';
+    } else {
+      html += row('Confronto',iv.saving >= 0 ? 'Risparmio ' + fmtEur(iv.saving) : 'Costa ' + fmtEur(-iv.saving) + ' in più',true,iv.saving >= 0);
+    }
+    if(iv.provisional){
+      html += '<p class="small muted">Già incluso nei totali: l\u2019inizio della ricarica in corso è un punto di misura valido (km e percentuale). È provvisorio solo perché quei valori di inizio possono ancora essere corretti quando completi la ricarica; la nuova energia entrerà in inventario e sarà attribuita ai km successivi, senza doppio conteggio.</p>';
+    }
+    return html + '</div>';
+  }
+  function chargeCardHtml(charge,interval,provisional,isLastCompleted){
+    var d = deriveCharge(charge,state.settings);
+    var startTime = fmtTime(charge.startAt);
+    var endTime = fmtTime(charge.endAt);
+    var html = '<section class="card"><div class="charge-head">' +
+      '<span class="date">' + fmtDate(charge.startDate) + '</span><span class="muted" aria-hidden="true">·</span>' +
+      locationBadge(charge.location) +
+      (charge.status === 'pending' ? '<span class="badge">In corso</span>' : '') + '</div>';
+    if(startTime || endTime){
+      html += '<p class="muted" style="font-weight:650;margin-top:0">' +
+        (startTime ? 'Inizio ' + startTime : 'Ora di inizio non registrata') +
+        (endTime ? ' · Fine ' + endTime : '') +
+        (d.durationH != null ? ' · Durata ' + fmtDuration(d.durationH) : '') + '</p>';
+    }
+    if(charge.status === 'completed'){
+      html += row('Pagato',fmtEur(charge.costEur) + ' · ' + fmtNum(charge.kwhInput,2) + ' kWh',true);
+      html += row('Prezzo elettricità',fmtEur3(charge.priceElecEurKwh) + '/kWh');
+      html += row('Gasolio di paragone',fmtEur3(charge.priceDieselEurL) + '/l');
+      html += row('Batteria',fmtInt(charge.socStart) + '% → ' + fmtInt(charge.socEnd) + '% (+' + fmtInt(d.deltaSoc) + ' punti)');
+      html += row('Energia entrata in batteria (stima)',fmtNum(d.gainedKwh,2) + ' kWh');
+      html += row('Perdite di ricarica (stima)',fmtPct(d.lossesPct));
+      if(d.avgPowerKw != null) html += row('Potenza media',fmtNum(d.avgPowerKw,2) + ' kW');
+      html += row('Corrente media calcolata',d.avgCurrentA != null
+        ? fmtNum(d.avgCurrentA) + ' A (a ' + fmtInt(state.settings.voltageV) + ' V)'
+        : '— (manca la durata)');
+      if(charge.note) html += row('Nota',escapeHtml(charge.note));
+      html += row('Autonomia stimata',fmtInt(charge.rangeStartKm) + ' → ' + fmtInt(charge.rangeEndKm) + ' km');
+      html += row('Contachilometri',fmtInt(charge.odometerKm) + ' km');
+      var shownInterval = interval || provisional;
+      if(shownInterval){
+        html += intervalRowsHtml(shownInterval);
+      } else if(isLastCompleted && d.rangeGainedKm != null && d.rangeGainedKm > 0 && charge.costEur != null){
+        var estimate = (d.rangeGainedKm * state.settings.dieselConsumptionL100 *
+          (charge.priceDieselEurL != null ? charge.priceDieselEurL : state.settings.dieselPriceDefaultEurL)) / 100 - charge.costEur;
+        html += '<div class="interval">' +
+          row('Stima su ' + fmtInt(d.rangeGainedKm) + ' km di autonomia guadagnata',
+            estimate >= 0 ? 'Risparmio ' + fmtEur(estimate) : 'Costa ' + fmtEur(-estimate) + ' in più',true,estimate >= 0) +
+          '<p class="small muted">È solo una stima e non entra nei totali: l\u2019energia di questa ricarica è ancora in inventario. Il dato reale arriva quando inizi la prossima ricarica e si misura il tratto percorso.</p></div>';
+      } else if(isLastCompleted){
+        html += '<p class="small muted interval">Il confronto reale su questi km arriva quando inizi la prossima ricarica: il suo inizio è il punto di misura che chiude il tratto.</p>';
+      }
+    } else {
+      html += row('Batteria iniziale',fmtInt(charge.socStart) + '%',true);
+      html += row('Autonomia stimata iniziale',fmtInt(charge.rangeStartKm) + ' km');
+      html += row('Contachilometri',fmtInt(charge.odometerKm) + ' km');
+      if(charge.note) html += row('Nota',escapeHtml(charge.note));
+      if(!startTime){
+        html += '<p class="small muted">Ora di inizio non registrata: puoi aggiungerla completando o modificando la ricarica, oppure lasciarla vuota.</p>';
+      }
+    }
+    html += '<div class="actions-2">' +
+      '<button type="button" data-action="edit-charge" data-id="' + charge.id + '" aria-label="Modifica ricarica del ' + fmtDate(charge.startDate) + '">' + icon('pencil',true) + 'Modifica</button>' +
+      '<button type="button" class="delete" data-action="delete-charge" data-id="' + charge.id + '" aria-label="Elimina ricarica del ' + fmtDate(charge.startDate) + '">' + icon('trash',true) + 'Elimina</button>' +
+    '</div></section>';
+    return html;
+  }
+  function renderStorico(inventory,intervals){
+    var done = sortedCompleted(state.charges);
+    var lastCompletedId = done.length ? done[done.length-1].id : null;
+    var ivByCharge = new Map(intervals.map(function(i){ return [i.fromChargeId,i]; }));
+    var visible = state.charges.filter(function(c){
+      return ui.filter === 'tutte' || c.location === ui.filter;
+    }).slice().sort(function(a,b){
+      return b.startDate.localeCompare(a.startDate) || b.odometerKm - a.odometerKm || b.id - a.id;
+    });
+    var pending = pendingCharge();
+    function chip(value,label){
+      return '<button type="button" data-action="set-filter" data-filter="' + value + '" aria-pressed="' + (ui.filter === value) + '">' + label + '</button>';
+    }
+    var html = '<h1>Storico</h1><div class="stack">' +
+      '<div class="segmented" role="group" aria-label="Filtra per luogo">' +
+      chip('tutte','Tutte') + chip('casa','Casa') + chip('pubblica','Pubblica') + chip('fast','Fast escluse') + '</div>';
+    if(ui.filter === 'fast'){
+      html += fastSummaryCardHtml(false);
+      var fastList = state.fastCharges || [];
+      if(fastList.length === 0){
+        html += '<section class="card"><p style="font-size:1.08rem">Nessuna ricarica nel registro escluso.</p></section>';
+      } else {
+        fastList.forEach(function(c){ html += fastCardHtml(c); });
+      }
+      return html + '</div>';
+    }
+    if(ui.filter === 'tutte' && (state.fastCharges || []).length > 0){
+      html += fastSummaryCardHtml(true);
+    }
+    if(pending && ui.filter === 'tutte'){
+      html += '<button type="button" class="notice warn" data-action="go-tab" data-tab="ricarica" aria-label="Vai a completare la ricarica in corso" style="width:100%;text-align:left;border:0">' +
+        'Ricarica in corso dal ' + fmtDate(pending.startDate) + ' (' + fmtInt(pending.socStart) + '% a ' +
+        fmtInt(pending.odometerKm) + ' km): tocca qui per completarla.</button>';
+    }
+    if(visible.length === 0){
+      html += '<section class="card"><p style="font-size:1.08rem">' +
+        (state.charges.length === 0 ? 'Non hai ancora registrato ricariche. Inizia dalla scheda Ricarica.' : 'Nessuna ricarica con questo filtro.') +
+        '</p></section>';
+    } else {
+      visible.forEach(function(c){
+        var iv = ivByCharge.get(c.id) || null;
+        var provisional = inventory.provisional && inventory.provisional.fromChargeId === c.id ? inventory.provisional : null;
+        html += chargeCardHtml(c,iv,provisional,c.id === lastCompletedId);
+      });
+    }
+    return html + '</div>';
+  }
+
+  /* ---------- ricariche fast storiche escluse (registro separato) ---------- */
+  function fastWhenLabel(c){
+    if(c.date) return fmtDate(c.date);
+    if(c.dateFrom && c.dateTo){
+      return 'tra il ' + fmtDate(c.dateFrom) + ' e il ' + fmtDate(c.dateTo) + ' · data singola non registrata';
+    }
+    return 'data non registrata';
+  }
+  function fastCardHtml(c){
+    var html = '<section class="card"><div class="charge-head">' +
+      '<span class="location-name">' + icon('zap',true) + escapeHtml(c.operator) + '</span>' +
+      '<span class="badge">Esclusa dai calcoli</span></div>' +
+      '<p class="muted" style="font-weight:650;margin-top:0">' + escapeHtml(fastWhenLabel(c)) + '</p>';
+    html += row('Pagato',fmtEur(c.costEur) + ' · ' + fmtNum(c.kwh,2) + ' kWh',true);
+    html += row('Prezzo elettricità',c.priceEurKwh != null ? fmtEur3(c.priceEurKwh) + '/kWh' : '—');
+    if(c.durationMin != null) html += row('Durata',fmtInt(c.durationMin) + ' min');
+    html += row('Contachilometri','non registrato');
+    html += row('Batteria iniziale/finale','non registrate');
+    if(c.note) html += row('Nota',escapeHtml(c.note));
+    html += '<div class="actions-2">' +
+      '<button type="button" class="delete" data-action="delete-fast" data-id="' + escapeHtml(c.id) +
+      '" aria-label="Elimina ricarica fast esclusa ' + escapeHtml(c.operator) + ' da ' + fmtNum(c.kwh,2) + ' kWh">' +
+      icon('trash',true) + 'Elimina dal registro escluso</button></div></section>';
+    return html;
+  }
+  function fastSummaryCardHtml(showButton){
+    var list = state.fastCharges || [];
+    var t = fastTotals(list);
+    var html = '<section class="card"><h2>' + icon('zap',true) + ' Ricariche fast storiche escluse</h2>' +
+      '<p class="muted">Registro separato delle ricariche pubbliche di cui non hai contachilometri né percentuali. ' +
+      'Sono visibili qui e nel backup, ma <strong>non entrano in nessun calcolo effettivo</strong>: niente FIFO, km, consumo, €/100 km, risparmio, totali principali, grafici, proiezioni o quota rata.</p>';
+    html += row('Ricariche nel registro',fmtInt(t.sessions),true);
+    html += row('Totale separato',fmtEur(t.paid) + ' · ' + fmtNum(t.kwh,2) + ' kWh',true);
+    html += row('Prezzo medio separato',t.avgPrice != null ? fmtEur3(t.avgPrice) + '/kWh' : '—');
+    if(showButton){
+      html += '<button class="btn-ghost" type="button" data-action="go-tab" data-tab="fast" style="margin-top:14px">Apri il registro fast escluso</button>';
+    }
+    return html + '</section>';
+  }
+  function renderFast(){
+    var list = state.fastCharges || [];
+    var html = '<h1>Fast escluse</h1><div class="stack">';
+    html += fastSummaryCardHtml(false);
+    if(list.length === 0){
+      html += '<section class="card"><p style="font-size:1.08rem">Nessuna ricarica nel registro escluso.</p></section>';
+    } else {
+      list.forEach(function(c){ html += fastCardHtml(c); });
+    }
+    html += '<section class="card"><h2>Aggiungi una fast senza km</h2>' +
+      '<p class="muted">Solo per ricariche di cui non hai contachilometri e percentuali: restano fuori da tutti i calcoli. ' +
+      'Se invece hai km e percentuali, registrala in Ricarica come Pubblica: quella sì che entra nel computo effettivo.</p>' +
+      '<form data-form="add-fast" class="form-grid" novalidate>' +
+        '<div class="field"><label for="fast-operator">Operatore / colonnina</label>' +
+        '<input class="input" id="fast-operator" name="operator" type="text" autocomplete="off" maxlength="80" placeholder="es. Tesla Supercharger" aria-label="Operatore o colonnina"></div>' +
+        '<div class="field"><label for="fast-date">Data (facoltativa)</label>' +
+        '<input class="input" id="fast-date" name="date" type="date" aria-label="Data della ricarica fast esclusa"></div>' +
+        '<div class="grid-2">' +
+          numField('fast-kwh','kwh','kWh immessi','','es. 12,54') +
+          numField('fast-price','price','Prezzo (€/kWh)','','es. 0,62') +
+        '</div>' +
+        '<div class="grid-2">' +
+          numField('fast-cost','cost','Costo totale (€)','','lascia vuoto: kWh × prezzo') +
+          numField('fast-duration','durationMin','Durata (min, facoltativa)','','es. 19') +
+        '</div>' +
+        formErrorHtml() +
+        '<button class="btn-primary" type="submit">Aggiungi al registro escluso</button>' +
+      '</form></section>';
+    return html + '</div>';
+  }
+
+  /* ---------- scheda Totali ---------- */
+  function locationTotalsCardHtml(title,iconName,intervals,location,valid){
+    var t = locationTotals(state.charges,intervals,location);
+    var html = '<section class="card"><h3>' + icon(iconName,true) + ' ' + escapeHtml(title) + '</h3>';
+    html += row('Ricariche concluse',fmtInt(t.sessions));
+    html += row('Totale pagato',fmtEur(t.paid),true);
+    html += row('kWh immessi registrati',fmtNum(t.kwh,2));
+    html += row('Prezzo medio',t.avgPrice != null ? fmtEur3(t.avgPrice) + '/kWh' : '—');
+    html += row('Km misurati attribuiti',t.agg.km > 0 ? fmtInt(t.agg.km) + ' km' : '—');
+    html += row('Costo elettrico per 100 km',valid && t.agg.elecPer100 != null ? fmtEur(t.agg.elecPer100) : '—');
+    html += row('Differenza col diesel',
+      !valid ? 'non calcolabile (vedi sopra)'
+      : t.agg.km > 0
+        ? (t.agg.saving >= 0 ? 'Risparmio ' + fmtEur(t.agg.saving) : 'Costa ' + fmtEur(-t.agg.saving) + ' in più')
+        : 'in attesa di un tratto misurato',
+      true,valid && t.agg.saving >= 0 && t.agg.km > 0);
+    if(location != null){
+      html += '<p class="small muted">I km sono ripartiti in proporzione all\u2019energia consumata proveniente da ricariche ' +
+        (location === 'casa' ? 'a casa' : 'pubbliche') + ' (inventario FIFO).</p>';
+    }
+    return html + '</section>';
+  }
+
+  function settingsFormHtml(){
+    var s = state.settings;
+    return '<section class="card"><h2>Parametri e ipotesi</h2>' +
+      '<p class="muted">Sono le ipotesi dichiarate dei calcoli: se le cambi, totali e grafico si aggiornano subito. Il confronto con la ex auto termica conta solo il carburante.</p>' +
+      '<form data-form="settings" class="form-grid" novalidate>' +
+        numField('set-battery','batteryKwh','Capacità utile batteria (kWh)',numToInput(s.batteryKwh,1),'','ë-C4 X: 46,3 kWh utili.') +
+        '<div class="grid-2">' +
+          numField('set-diesel-cons','dieselConsumptionL100','Consumo ex auto termica (l/100 km)',numToInput(s.dieselConsumptionL100,1)) +
+          numField('set-diesel-price','dieselPriceDefaultEurL','Carburante predefinito (€/l)',numToInput(s.dieselPriceDefaultEurL,3)) +
+        '</div>' +
+        '<div class="grid-2">' +
+          numField('set-home-price','homePriceDefaultEurKwh','Elettricità casa (€/kWh)',numToInput(s.homePriceDefaultEurKwh,3)) +
+          numField('set-monthly-km','monthlyKm','Percorrenza mensile (km)',numToInput(s.monthlyKm,0)) +
+        '</div>' +
+        '<div class="grid-2">' +
+          numField('set-installment','installmentEur','Rata auto (€/mese)',numToInput(s.installmentEur)) +
+          numField('set-voltage','voltageV','Tensione per la corrente media (V)',numToInput(s.voltageV,0)) +
+        '</div>' +
+        '<p class="hint">Tensione predefinita 230 V. Se la wallbox ti mostra la tensione media reale, scrivi quella: la corrente media calcolata è kWh × 1000 ÷ (ore × volt), non gli ampere impostati.</p>' +
+        formErrorHtml() +
+        '<button class="btn-primary" type="submit">Salva parametri</button>' +
+      '</form></section>';
+  }
+
+  function renderTotali(inventory,intervals){
+    var agg = aggregate(intervals);
+    var overall = locationTotals(state.charges,intervals,null);
+    var comparisonReady = inventory.valid && agg.savingPer100 != null;
+    var provisional = inventory.provisional;
+    var html = '<h1>Totali</h1><div class="stack">';
+
+    if(comparisonReady){
+      html += heroHtml(inventory,intervals,false);
+      html += '<section class="card"><p class="muted" style="margin-top:0">Calcolato su ' + fmtInt(agg.km) + ' km misurati' +
+        (provisional ? ', incluso il tratto provvisorio di ' + fmtInt(provisional.km) + ' km fino all\u2019inizio della ricarica in corso' : '') +
+        ': costo elettrico attribuito a quei km ' + fmtEur(agg.elecCost) + ', diesel ' + fmtEur(agg.dieselCost) +
+        ', ' + (agg.saving >= 0 ? 'risparmio totale finora ' + fmtEur(agg.saving) : 'costo in più finora ' + fmtEur(-agg.saving)) + '.</p></section>';
+
+      var monthlyKm = state.settings.monthlyKm;
+      var monthlySaving = (agg.savingPer100 * monthlyKm) / 100;
+      var installmentShare = state.settings.installmentEur > 0
+        ? (monthlySaving / state.settings.installmentEur) * 100 : null;
+      html += '<section class="card"><h2>Proiezione mensile e rata</h2>' +
+        '<p class="muted">Se la differenza per 100 km resta questa, in un mese ' +
+        (agg.savingPer100 >= 0 ? 'risparmi circa:' : 'spendi in più circa:') + '</p>';
+      [1000,1500,2000].forEach(function(km){
+        html += row('Con ' + fmtInt(km) + ' km al mese',fmtEur((agg.savingPer100 * km) / 100) + ' al mese',km === 1500);
+      });
+      html += '<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:16px" class="form-grid">' +
+        '<div class="field"><label for="monthly-km">La tua percorrenza mensile (km)</label>' +
+        '<input class="input" id="monthly-km" type="text" inputmode="decimal" autocomplete="off" value="' +
+        escapeHtml(numToInput(monthlyKm,0)) + '" aria-label="La tua percorrenza mensile in km"></div>' +
+        '<div class="segmented" role="group" aria-label="Percorrenza mensile rapida">' +
+        [1000,1500,2000].map(function(km){
+          return '<button type="button" data-action="set-monthly-km" data-km="' + km + '" aria-pressed="' + (monthlyKm === km) + '">' + fmtInt(km) + ' km</button>';
+        }).join('') + '</div>' +
+        row((monthlySaving >= 0 ? 'Risparmio stimato a ' : 'Costo in più stimato a ') + fmtInt(monthlyKm) + ' km/mese',
+          fmtEur(monthlySaving) + ' al mese',true,monthlySaving >= 0) +
+        row('Quota della rata da ' + fmtEur(state.settings.installmentEur) + ' coperta',
+          installmentShare != null ? fmtPct(installmentShare) : '—',true);
+      if(installmentShare != null){
+        var width = Math.min(100,Math.max(0,installmentShare));
+        html += '<div class="progress" role="progressbar" aria-label="Quota della rata coperta dal risparmio" aria-valuenow="' +
+          Math.round(width) + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + width + '%"></div></div>';
+      }
+      html += '<p class="small muted">È una proiezione: dipende da quanti km fai davvero e da dove ricarichi.</p></div></section>';
+    } else if(!inventory.valid){
+      html += '<section class="card warn-card"><h2 style="color:var(--warn)">' + icon('alert',true) +
+        ' Confronto col diesel non calcolabile</h2>' +
+        '<p>Con i dati attuali un risparmio per 100 km sarebbe apparentemente preciso ma non affidabile, quindi non lo mostro. Il motivo:</p><ul>' +
+        inventory.issues.map(function(issue){ return '<li>' + escapeHtml(issue) + '</li>'; }).join('') +
+        '</ul><p>Correggi o aggiungi la ricarica mancante nello Storico e il confronto si ricalcola da solo. La spesa effettivamente pagata resta quella registrata: <strong>' +
+        fmtEur(overall.paid) + '</strong>.</p></section>';
+    } else {
+      html += '<section class="card"><h2>Risparmio per 100 km</h2><p class="muted">' +
+        'Non c\u2019è ancora un tratto misurato da confrontare: dopo una ricarica conclusa serve un secondo punto di misura, cioè l\u2019inizio della ricarica successiva (anche solo avviata, non deve essere conclusa). Da lì so quanti km hai percorso e quanta batteria hai usato, e qui compare il risparmio ogni 100 km.</p></section>';
+    }
+
+    if(provisional){
+      html += '<section class="card" style="border-color:var(--warn)"><h2>Ultimo tratto: ' + fmtInt(provisional.km) +
+        ' km (provvisorio, già nei totali)</h2>' +
+        '<p class="muted">Dall\u2019ultima ricarica conclusa (' + fmtDate(provisional.fromDate) +
+        ') all\u2019inizio di quella in corso (' + fmtDate(provisional.toDate) +
+        '): quei km sono già percorsi, quindi entrano già nel confronto. È provvisorio solo perché i valori di inizio della ricarica in corso possono ancora essere corretti quando la completi.</p>' +
+        row('Batteria',fmtInt(provisional.socFrom) + '% → ' + fmtInt(provisional.socTo) + '% (−' + fmtInt(provisional.socUsed) + ' punti)') +
+        row('Consumo dalla batteria',provisional.consumptionBatteryKwh100 != null ? fmtNum(provisional.consumptionBatteryKwh100) + ' kWh/100 km' : '—',true) +
+        row('Costo elettrico attribuito (FIFO)',fmtEur(provisional.elecCost)) +
+        row('Con il diesel sarebbe costato',fmtEur(provisional.dieselCost));
+      if(provisional.unpricedSocPoints > 0){
+        html += '<p style="font-weight:750;color:var(--warn)">' + fmtNum(provisional.unpricedSocPoints) +
+          ' punti consumati non hanno un costo attribuibile: vedi il motivo qui sopra.</p>';
+      } else {
+        html += row('Confronto del tratto',
+          provisional.saving >= 0 ? 'Risparmio ' + fmtEur(provisional.saving) : 'Costa ' + fmtEur(-provisional.saving) + ' in più',
+          true,provisional.saving >= 0);
+      }
+      html += '<p class="small muted">Quando completi la ricarica in corso, la nuova energia entra in inventario e verrà attribuita solo ai km successivi: questo tratto non viene contato due volte.</p></section>';
+    }
+
+    html += '<section class="card"><h2>Come leggo i numeri</h2>' +
+      '<p><strong>Inventario FIFO, come una dispensa:</strong> ogni ricarica conclusa mette in magazzino i punti di batteria guadagnati, con il loro costo (perdite incluse). Ogni tratto percorso consuma prima l\u2019energia comprata prima. L\u2019energia ancora in batteria sopra il livello iniziale resta in magazzino e non è conteggiata nei km già percorsi: per questo la spesa pagata e il costo attribuito ai km sono due numeri diversi, ed è giusto così.</p>' +
+      '<p><strong>Tratti misurati:</strong> un tratto va dalla fine di una ricarica all\u2019inizio della successiva. L\u2019inizio della ricarica in corso è già un punto di misura valido (contachilometri e percentuale), quindi anche quei km entrano subito nel confronto, marcati provvisori. I km percorsi dopo l\u2019ultimo punto registrato, invece, si misurano solo alla prossima ricarica.</p>' +
+      '<p><strong>Stima:</strong> kWh entrati in batteria, perdite e consumi sono stimati dalla percentuale e dalla capacità utile (' +
+      fmtNum(state.settings.batteryKwh) + ' kWh); le percentuali intere comportano un arrotondamento. I kWh immessi e il costo, invece, sono quelli misurati e pagati. Il confronto con la ex auto termica conta solo il carburante, con il consumo e il prezzo di paragone impostati qui sotto.</p>' +
+      inventory.warnings.map(function(w){
+        return '<p style="font-weight:750;color:var(--warn)">' + escapeHtml(w) + '</p>';
+      }).join('') +
+      '<div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">' +
+      row('Km misurati',fmtInt(agg.km) + ' km') +
+      row('Consumo dalla batteria',agg.consumptionBatteryKwh100 != null ? fmtNum(agg.consumptionBatteryKwh100) + ' kWh/100 km' : '—') +
+      row('Consumo dalla presa (perdite incluse)',agg.consumptionWallKwh100 != null ? fmtNum(agg.consumptionWallKwh100) + ' kWh/100 km' : '—') +
+      row('Totale pagato finora (spesa)',fmtEur(overall.paid),true) +
+      row('kWh immessi finora',fmtNum(overall.kwh,2)) +
+      row('Costo attribuito ai km misurati',inventory.valid ? fmtEur(agg.elecCost) : 'non calcolabile') +
+      row('Energia ancora in inventario',fmtNum(inventory.inventorySocPoints) + ' punti · ' +
+        fmtNum(inventory.inventoryBatteryKwh,2) + ' kWh · ' + fmtEur(inventory.inventoryValueEur)) +
+      (inventory.baselineSoc != null && inventory.lastMeasuredSoc != null
+        ? row('Livello batteria: iniziale → ultimo misurato',fmtInt(inventory.baselineSoc) + '% → ' + fmtInt(inventory.lastMeasuredSoc) + '%')
+        : '') +
+      (inventory.valid && overall.paid > 0
+        ? '<p class="small muted">Controllo: costo attribuito ai km (' + fmtEur(agg.elecCost) +
+          ') + energia ancora in inventario (' + fmtEur(inventory.inventoryValueEur) +
+          ') = totale pagato (' + fmtEur(overall.paid) + ').</p>'
+        : '') +
+      '</div></section>';
+
+    if(intervals.length > 0){
+      html += '<section class="card"><h2>Tratti misurati</h2>' +
+        '<p class="muted">Ogni tratto è misurato tra la fine di una ricarica e l\u2019inizio della successiva; il costo è quello dell\u2019energia consumata, prelevata dall\u2019inventario FIFO.</p>';
+      intervals.forEach(function(iv){
+        html += '<div class="segment-block"><p style="font-weight:850;margin:0 0 4px">' +
+          fmtDate(iv.fromDate) + ' → ' + fmtDate(iv.toDate) + ' · ' + fmtInt(iv.km) + ' km' +
+          (iv.provisional ? ' <span class="badge">Provvisorio</span>' : '') + '</p>' +
+          row('Batteria',fmtInt(iv.socFrom) + '% → ' + fmtInt(iv.socTo) + '% (−' + fmtInt(iv.socUsed) + ' punti)') +
+          row('Consumo dalla batteria',iv.consumptionBatteryKwh100 != null ? fmtNum(iv.consumptionBatteryKwh100) + ' kWh/100 km' : '—') +
+          row('Costo elettrico attribuito',fmtEur(iv.elecCost)) +
+          row('Diesel di paragone',fmtEur(iv.dieselCost)) +
+          (iv.unpricedSocPoints > 0
+            ? '<p style="font-weight:750;color:var(--warn)">' + fmtNum(iv.unpricedSocPoints) + ' punti senza costo attribuibile: confronto non calcolabile per questo tratto.</p>'
+            : row('Confronto',iv.saving >= 0 ? 'Risparmio ' + fmtEur(iv.saving) : 'Costa ' + fmtEur(-iv.saving) + ' in più',true,iv.saving >= 0)) +
+        '</div>';
+      });
+      html += '</section>';
+    }
+
+    html += locationTotalsCardHtml('Casa','home',intervals,'casa',inventory.valid);
+    html += locationTotalsCardHtml('Pubblica','zap',intervals,'pubblica',inventory.valid);
+    html += locationTotalsCardHtml('Complessivo','calculator',intervals,null,inventory.valid);
+    /* Solo riepilogo separato: non modifica nessuno dei totali qui sopra. */
+    html += fastSummaryCardHtml(true);
+    html += settingsFormHtml();
+    return html + '</div>';
+  }
+
+  /* ---------- scheda Grafico ---------- */
+  var METRICS = [
+    {id:'spesa',label:'Spesa',title:'Spesa per ricaricare',subtitle:'euro effettivamente pagati in quel mese'},
+    {id:'risparmio',label:'Risparmio',title:'Risparmio rispetto al diesel',subtitle:'sui tratti misurati che si chiudono in quel mese, provvisorio incluso'},
+    {id:'eur100',label:'€/100 km',title:'Costo elettrico per 100 km',subtitle:'costo attribuito (FIFO) ai km misurati di quel mese'}
+  ];
+  function metricValue(monthly,year,month,metric){
+    var m = monthly.get(year + '-' + pad2(month));
+    if(!m) return null;
+    if(metric === 'spesa') return m.charges > 0 ? m.spesa : null;
+    if(metric === 'risparmio') return m.risparmio;
+    return m.eurPer100;
+  }
+  function chartSvgHtml(monthly,years,metric){
+    var values = [];
+    years.forEach(function(year){
+      for(var month=1;month<=12;month++){
+        var v = metricValue(monthly,year,month,metric);
+        if(v != null) values.push(v);
+      }
+    });
+    var min = Math.min.apply(null,[0].concat(values));
+    var max = Math.max.apply(null,[0].concat(values));
+    if(min === max){ max = min + 1; }
+    var pad = (max - min) * 0.18;
+    min -= pad; max += pad;
+    var W = 680,H = 330,left = 52,right = 18,top = 18,bottom = 42;
+    var plotW = W - left - right, plotH = H - top - bottom;
+    function x(month){ return left + ((month - 1) / 11) * plotW; }
+    function y(v){ return top + ((max - v) / (max - min)) * plotH; }
+    var svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Grafico mese per mese">';
+    for(var i=0;i<=4;i++){
+      var tick = min + ((max - min) * i / 4);
+      var ty = y(tick);
+      svg += '<line x1="' + left + '" y1="' + ty + '" x2="' + (W-right) + '" y2="' + ty + '" stroke="var(--border)" stroke-width="1"/>' +
+        '<text x="' + (left-8) + '" y="' + (ty+4) + '" text-anchor="end" font-size="12" fill="var(--dim)">' + escapeHtml(fmtNum(tick,0)) + '</text>';
+    }
+    if(min < 0 && max > 0){
+      svg += '<line x1="' + left + '" y1="' + y(0) + '" x2="' + (W-right) + '" y2="' + y(0) + '" stroke="var(--dim)" stroke-dasharray="4 4"/>';
+    }
+    MONTH_SHORT.forEach(function(label,index){
+      svg += '<text x="' + x(index+1) + '" y="' + (H-14) + '" text-anchor="middle" font-size="12" fill="var(--dim)">' + label + '</text>';
+    });
+    years.forEach(function(year,yearIndex){
+      var color = YEAR_COLORS[yearIndex % YEAR_COLORS.length];
+      var segment = [];
+      function flush(){
+        if(segment.length > 1){
+          svg += '<polyline fill="none" stroke="' + color + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="' +
+            segment.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '"/>';
+        }
+        segment = [];
+      }
+      for(var month=1;month<=12;month++){
+        var v = metricValue(monthly,year,month,metric);
+        if(v == null){ flush(); continue; }
+        segment.push({x:x(month),y:y(v)});
+      }
+      flush();
+      for(var m2=1;m2<=12;m2++){
+        var value = metricValue(monthly,year,m2,metric);
+        if(value == null) continue;
+        svg += '<g class="chart-point" data-action="select-month" data-month="' + m2 + '" role="button" tabindex="0" aria-label="Dettaglio di ' +
+          MONTH_NAMES[m2-1] + ' ' + year + ': ' + escapeHtml(fmtEur(value)) + '">' +
+          '<circle cx="' + x(m2) + '" cy="' + y(value) + '" r="17" fill="transparent"/>' +
+          '<circle cx="' + x(m2) + '" cy="' + y(value) + '" r="6.5" fill="' + color + '" stroke="var(--surface)" stroke-width="2"/></g>';
+      }
+    });
+    return svg + '</svg>';
+  }
+
+  function renderGrafico(inventory,intervals){
+    var monthly = monthlyData(state.charges,intervals,inventory.valid);
+    var years = Array.from(new Set(Array.from(monthly.values()).map(function(m){ return m.year; }))).sort(function(a,b){ return a-b; });
+    if(years.length === 0){
+      return '<h1>Grafico</h1><section class="card"><p style="font-size:1.08rem">Il grafico si disegna da solo appena registri la prima ricarica conclusa: andamento mese per mese, con una linea per ogni anno.</p></section>';
+    }
+    var lastKey = Array.from(monthly.keys()).sort().pop();
+    if(ui.selectedMonth == null){
+      ui.selectedMonth = lastKey ? Number(lastKey.slice(5,7)) : new Date().getMonth() + 1;
+    }
+    var metricInfo = METRICS.find(function(m){ return m.id === ui.metric; }) || METRICS[0];
+    var html = '<h1>Grafico</h1><div class="stack">';
+    if((state.fastCharges || []).length > 0){
+      var ft = fastTotals(state.fastCharges);
+      html += '<section class="card"><p style="margin:0"><strong>Ricariche fast storiche escluse:</strong> ' +
+        fmtInt(ft.sessions) + ' ricariche, ' + fmtNum(ft.kwh,2) + ' kWh, ' + fmtEur(ft.paid) +
+        ' — non sono incluse in questo grafico (nemmeno nella Spesa), perché senza km falserebbero €/100 km e risparmio. ' +
+        'Le trovi nella scheda Fast escluse.</p></section>';
+    }
+    if(!inventory.valid){
+      html += '<section class="card warn-card"><p style="font-weight:800;color:var(--warn);margin-top:0">' +
+        'Risparmio ed €/100 km non sono calcolabili in modo affidabile con i dati attuali, quindi restano vuoti. La Spesa pagata invece è reale e resta visibile.</p><ul>' +
+        inventory.issues.map(function(issue){ return '<li>' + escapeHtml(issue) + '</li>'; }).join('') + '</ul></section>';
+    }
+    html += '<div class="segmented" role="group" aria-label="Indicatore del grafico">' +
+      METRICS.map(function(m){
+        return '<button type="button" data-action="set-metric" data-metric="' + m.id + '" aria-pressed="' + (ui.metric === m.id) + '">' + m.label + '</button>';
+      }).join('') + '</div>';
+
+    html += '<section class="card"><h2>Andamento</h2><p class="muted">' +
+      escapeHtml(metricInfo.title) + ' — ' + escapeHtml(metricInfo.subtitle) + '. Una linea per anno' +
+      (years.length > 1 ? ': ' + years.join(' contro ') : ' (' + years[0] + ')') +
+      '; i mesi senza ricariche restano vuoti.</p>' +
+      '<div class="chart-wrap">' + chartSvgHtml(monthly,years,ui.metric) + '</div>' +
+      '<div class="legend">' + years.map(function(year,index){
+        return '<span><span class="dot" style="background:' + YEAR_COLORS[index % YEAR_COLORS.length] + '"></span>Anno ' + year + '</span>';
+      }).join('') + '</div>' +
+      '<p class="muted">Tocca un mese sul grafico o nella tabella per leggere il valore esatto e il dettaglio.' +
+      (years.length === 1 ? ' Quando ci sarà un secondo anno, la sua linea comparirà qui per il confronto.' : '') +
+      '</p></section>';
+
+    html += '<section class="card"><h2>' + MONTH_NAMES[ui.selectedMonth-1] + ' — dettaglio</h2>' +
+      '<p class="muted">' + escapeHtml(metricInfo.title) + '</p>';
+    years.forEach(function(year,index){
+      var m = monthly.get(year + '-' + pad2(ui.selectedMonth));
+      var value = metricValue(monthly,year,ui.selectedMonth,ui.metric);
+      html += '<div class="segment-block"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px">' +
+        '<span style="font-size:1.1rem;font-weight:850"><span class="dot" style="background:' + YEAR_COLORS[index % YEAR_COLORS.length] + '"></span> ' + year + '</span>' +
+        '<span class="tnum" style="font-size:1.55rem;font-weight:850;color:var(--accent-2)">' + (value != null ? fmtEur(value) : '—') + '</span></div>';
+      if(m && (m.charges > 0 || m.kmConfrontati > 0)){
+        html += row('Ricariche concluse',fmtInt(m.charges)) +
+          row('kWh immessi',fmtNum(m.kwh,2)) +
+          row('Spesa pagata nel mese',fmtEur(m.spesa)) +
+          row('Km misurati chiusi nel mese',m.kmConfrontati > 0 ? fmtInt(m.kmConfrontati) + ' km' : '—') +
+          row('Costo attribuito a quei km',inventory.valid && m.kmConfrontati > 0 ? fmtEur(m.elecIntervalCost) : '—') +
+          row('Risparmio del mese',
+            m.risparmio != null ? fmtEur(m.risparmio)
+              : inventory.valid ? 'in attesa di un tratto misurato' : 'non calcolabile (vedi sopra)',
+            false,m.risparmio != null && m.risparmio >= 0);
+      } else {
+        html += '<p class="muted">Nessuna ricarica né tratto misurato in questo mese.</p>';
+      }
+      html += '</div>';
+    });
+    html += '</section>';
+
+    function yearTotal(year){
+      var months = Array.from(monthly.values()).filter(function(m){ return m.year === year; });
+      if(ui.metric === 'spesa'){
+        return months.some(function(m){ return m.charges > 0; })
+          ? months.reduce(function(s,m){ return s + m.spesa; },0) : null;
+      }
+      if(ui.metric === 'risparmio'){
+        var withSaving = months.filter(function(m){ return m.risparmio != null; });
+        return withSaving.length ? withSaving.reduce(function(s,m){ return s + m.risparmio; },0) : null;
+      }
+      if(!inventory.valid) return null;
+      var km = months.reduce(function(s,m){ return s + m.kmConfrontati; },0);
+      var cost = months.reduce(function(s,m){ return s + m.elecIntervalCost; },0);
+      return km > 0 ? (cost / km) * 100 : null;
+    }
+
+    html += '<section class="card"><h2>Mese per mese</h2><p class="muted">' +
+      escapeHtml(metricInfo.label) + ': una colonna per ogni anno disponibile. Spesa e kWh sono quelli pagati e immessi nel mese della ricarica; risparmio ed €/100 km sono il costo attribuito (FIFO) ai tratti che si chiudono in quel mese, incluso il tratto provvisorio verso la ricarica in corso. Sono due cose diverse: la spesa è quando paghi, il costo attribuito è quando consumi l\u2019energia percorrendo km.</p>' +
+      '<table><thead><tr><th scope="col">Mese</th>' +
+      years.map(function(year,index){
+        return '<th scope="col"><span class="dot" style="width:10px;height:10px;background:' + YEAR_COLORS[index % YEAR_COLORS.length] + '"></span> ' + year + '</th>';
+      }).join('') + '</tr></thead><tbody>' +
+      MONTH_NAMES.map(function(name,index){
+        var month = index + 1;
+        return '<tr' + (month === ui.selectedMonth ? ' class="selected"' : '') + '>' +
+          '<th scope="row"><button type="button" data-action="select-month" data-month="' + month + '" aria-label="Dettaglio di ' + name + '">' + name.slice(0,3) + '</button></th>' +
+          years.map(function(year){
+            var v = metricValue(monthly,year,month,ui.metric);
+            return '<td>' + (v != null ? fmtEur(v) : '—') + '</td>';
+          }).join('') + '</tr>';
+      }).join('') +
+      '</tbody><tfoot><tr><th scope="row">Totale anno</th>' +
+      years.map(function(year){
+        var v = yearTotal(year);
+        return '<td>' + (v != null ? fmtEur(v) : '—') + '</td>';
+      }).join('') + '</tr></tfoot></table></section>';
+
+    return html + '</div>';
+  }
+
+  /* ---------- scheda Backup ---------- */
+  function renderBackup(inventory,intervals){
+    var done = sortedCompleted(state.charges);
+    var pending = pendingCharge();
+    var exportText = JSON.stringify(buildExport(state.charges,state.settings,state.fastCharges),null,2);
+    var html = '<h1>Backup</h1><div class="stack">';
+
+    html += '<section class="card"><h2>I dati sono salvati in questo browser</h2>' +
+      '<p class="muted">Questa versione autonoma non usa server né account: ricariche e parametri restano nel <strong>localStorage</strong> di questo sito, su questo dispositivo e browser. Chiudendo e riaprendo la pagina li ritrovi qui.</p>' +
+      '<p class="notice warn">Attenzione: cancellare i dati del sito o del browser, usare un altro browser/dispositivo o cambiare indirizzo del sito può far sparire o separare i dati locali. Conserva una copia JSON aggiornata fuori dal telefono.</p>' +
+      row('Ricariche concluse salvate',fmtInt(done.length)) +
+      row('Ricarica in corso',pending ? 'sì, dal ' + fmtDate(pending.startDate) : 'no') +
+      row('Totale pagato (computo effettivo)',fmtEur(done.reduce(function(s,c){ return s + (c.costEur || 0); },0))) +
+      row('kWh immessi (computo effettivo)',fmtNum(done.reduce(function(s,c){ return s + (c.kwhInput || 0); },0),2)) +
+      row('Fast storiche escluse (separate, nel backup)',
+        fmtInt(fastTotals(state.fastCharges).sessions) + ' · ' +
+        fmtNum(fastTotals(state.fastCharges).kwh,2) + ' kWh · ' +
+        fmtEur(fastTotals(state.fastCharges).paid)) +
+      '</section>';
+
+    html += '<section class="card"><h2>Mettila nella Home dell\u2019iPhone</h2>' +
+      '<p class="muted">Il file è plug-and-play: un solo <strong>index.html</strong>, senza librerie o risorse esterne.</p>' +
+      '<ol class="steps">' +
+        '<li>Scarica qui sotto <strong>index.html</strong>: dentro ci sono già i dati attuali come punto di partenza.</li>' +
+        '<li>Caricalo sul tuo sito con quel nome, meglio in HTTPS, così l\u2019indirizzo resta stabile.</li>' +
+        '<li>Apri l\u2019indirizzo in Safari, tocca <strong>Condividi</strong>, poi <strong>Aggiungi alla schermata Home</strong>.</li>' +
+        '<li>Da quel momento l\u2019icona apre direttamente la tua app.</li>' +
+      '</ol>' +
+      '<p class="small muted">Se sul sito ci sono già dati locali salvati, il nuovo file non li sovrascrive al riavvio: per sostituirli importa il backup JSON qui sotto. Aprendo il file locale senza sito, alcuni browser non garantiscono la persistenza: l\u2019indirizzo HTTPS è la strada affidabile.</p>' +
+      '<button class="btn-primary" type="button" data-action="download-index">' + icon('download',true) + 'Scarica index.html con i dati attuali</button>' +
+      '</section>';
+
+    html += '<section class="card"><h2>Copia o scarica il backup</h2>' +
+      '<p class="muted">Copia il testo e salvalo nelle Note o mandalo per email a te stesso, oppure scarica il file JSON. Il CSV si apre in Excel con tutte le ricariche e i calcoli.</p>' +
+      '<label class="sr-only" for="backup-export">Testo del backup JSON</label>' +
+      '<textarea class="input" id="backup-export" readonly rows="7" aria-label="Testo del backup JSON">' + escapeHtml(exportText) + '</textarea>' +
+      '<div class="form-grid" style="margin-top:16px">' +
+        '<button class="btn-primary" type="button" data-action="copy-backup">' + icon('copy',true) + 'Copia backup</button>' +
+        '<div class="actions-2" style="margin-top:0">' +
+          '<button type="button" data-action="download-json" aria-label="Scarica backup JSON">' + icon('file',true) + 'Scarica JSON</button>' +
+          '<button type="button" data-action="download-csv" aria-label="Scarica CSV per Excel">' + icon('file',true) + 'Scarica CSV</button>' +
+        '</div>' +
+      '</div></section>';
+
+    html += '<section class="card"><h2>Ripristina da un backup</h2>' +
+      '<p class="muted">Incolla qui il backup di questa app o della vecchia app (quello con <span style="font-family:ui-monospace,monospace">{"list": …}</span>), oppure scegli il file JSON. Prima di sostituire i dati ti mostro cosa contiene e ti chiedo conferma.</p>' +
+      '<label class="sr-only" for="backup-import">Incolla qui il backup da ripristinare</label>' +
+      '<textarea class="input" id="backup-import" rows="6" placeholder="Incolla qui il backup" aria-label="Incolla qui il backup da ripristinare"></textarea>' +
+      '<div class="form-grid" style="margin-top:16px">' +
+        '<label class="file-label">' + icon('upload',true) + 'Scegli file JSON' +
+          '<input type="file" id="backup-file" accept=".json,application/json,text/plain" aria-label="Scegli file JSON di backup">' +
+        '</label>' +
+        '<button class="btn-ghost" type="button" data-action="analyse-backup">' + icon('download',true) + 'Analizza backup incollato</button>' +
+        '<p class="form-error" id="backup-error" role="alert"></p>' +
+      '</div></section>';
+
+    html += '<section class="card"><h2>Ripristino iniziale</h2>' +
+      '<p class="muted">Rimette le tre ricariche concluse, quella in corso del 28 dicembre, le nove fast storiche escluse e i parametri iniziali. Prima ti chiedo conferma; fai un backup JSON se vuoi conservare i dati attuali.</p>' +
+      '<button class="btn-ghost danger-text" type="button" data-action="reset-initial">Ripristina i dati iniziali</button>' +
+      '</section>';
+
+    return html + '</div>';
+  }
+
+  /* ---------- modali: conferma, modifica, anteprima import ---------- */
+  function openModal(title,bodyHtml){
+    var root = document.getElementById('modal-root');
+    root.innerHTML = '<div class="modal-backdrop" data-action="modal-backdrop">' +
+      '<section class="modal" role="dialog" aria-modal="true" aria-label="' + escapeHtml(title) + '">' +
+      '<div class="modal-head"><h2>' + escapeHtml(title) + '</h2>' +
+      '<button class="icon-button" type="button" data-action="close-modal" aria-label="Chiudi">' + icon('x') + '</button></div>' +
+      bodyHtml + '</section></div>';
+    document.body.classList.add('modal-open');
+    var first = root.querySelector('input,textarea,button:not([data-action="close-modal"])');
+    if(first) first.focus({preventScroll:true});
+  }
+  function closeModal(){
+    document.getElementById('modal-root').innerHTML = '';
+    document.body.classList.remove('modal-open');
+    ui.confirmAction = null;
+    ui.parsedBackup = null;
+  }
+  function openConfirm(title,bodyHtml,confirmLabel,action){
+    ui.confirmAction = action;
+    openModal(title,'<div class="form-grid"><div>' + bodyHtml + '</div>' +
+      '<button class="btn-danger" type="button" data-action="confirm-yes">' + escapeHtml(confirmLabel) + '</button>' +
+      '<button class="btn-ghost" type="button" data-action="close-modal">Annulla</button></div>');
+  }
+  function editChargeHtml(charge){
+    var isPending = charge.status === 'pending';
+    var html = '<form data-form="edit-charge" data-id="' + charge.id + '" class="form-grid" novalidate>' +
+      locationPicker(charge.location) +
+      (isPending && charge.location == null
+        ? '<p class="small muted">Luogo non ancora scelto: puoi lasciarlo così e sceglierlo quando completi la ricarica.</p>' : '') +
+      dateTimeFields('edit-start','startDate','startTime','Data di inizio','Ora di inizio',
+        charge.startDate,isoToTimeInput(charge.startAt),
+        'Facoltativa: senza ora, durata e potenza media restano sconosciute.') +
+      numField('edit-odo','odometer','Contachilometri (km)',numToInput(charge.odometerKm,0)) +
+      '<div class="grid-2">' +
+        numField('edit-soc-start','socStart','Batteria iniziale (%)',numToInput(charge.socStart,0)) +
+        numField('edit-range-start','rangeStart','Autonomia iniziale (km)',numToInput(charge.rangeStartKm,0)) +
+      '</div>';
+    if(!isPending){
+      html += dateTimeFields('edit-end','endDate','endTime','Data di fine','Ora di fine',
+          charge.endDate || todayLocal(),isoToTimeInput(charge.endAt)) +
+        endFields('edit',{
+          socEnd:numToInput(charge.socEnd,0),
+          rangeEnd:numToInput(charge.rangeEndKm,0),
+          kwh:numToInput(charge.kwhInput,2),
+          price:numToInput(charge.priceElecEurKwh,3),
+          diesel:numToInput(charge.priceDieselEurL != null ? charge.priceDieselEurL : state.settings.dieselPriceDefaultEurL,3),
+          cost:numToInput(charge.costEur,4),
+          note:charge.note || ''
+        });
+    } else {
+      html += noteField('edit',charge.note || '');
+    }
+    html += formErrorHtml() +
+      '<button class="btn-primary" type="submit">Salva modifiche</button>' +
+      '<button class="btn-ghost" type="button" data-action="close-modal">Annulla</button></form>';
+    return html;
+  }
+
+  /* ---------- rendering principale ---------- */
+  var TABS = [
+    {id:'ricarica',label:'Ricarica',icon:'plug'},
+    {id:'storico',label:'Storico',icon:'history'},
+    {id:'fast',label:'Fast escluse',icon:'zap'},
+    {id:'totali',label:'Totali',icon:'calculator'},
+    {id:'grafico',label:'Grafico',icon:'chart'},
+    {id:'backup',label:'Backup',icon:'backup'}
+  ];
+  function render(){
+    var app = document.getElementById('app');
+    if(!app) return;
+    var inventory = computeInventory(state.charges,state.settings);
+    var intervals = inventory.segments;
+    var content = '';
+    if(storageErrorMessage){
+      content += '<section class="card warn-card" style="margin-bottom:18px"><h2 style="color:var(--warn)">Attenzione ai dati locali</h2><p>' +
+        escapeHtml(storageErrorMessage) + '</p>' +
+        (storageCorruptRaw != null
+          ? '<div class="actions-2"><button type="button" data-action="download-corrupt">' + icon('download',true) + 'Scarica copia grezza</button>' +
+            '<button type="button" data-action="go-tab" data-tab="backup">Vai al Backup</button></div>'
+          : '<button class="btn-ghost" type="button" data-action="go-tab" data-tab="backup">Vai al Backup</button>') +
+        '</section>';
+    }
+    if(ui.tab === 'ricarica') content += renderRicarica(inventory,intervals);
+    else if(ui.tab === 'storico') content += renderStorico(inventory,intervals);
+    else if(ui.tab === 'fast') content += renderFast();
+    else if(ui.tab === 'totali') content += renderTotali(inventory,intervals);
+    else if(ui.tab === 'grafico') content += renderGrafico(inventory,intervals);
+    else content += renderBackup(inventory,intervals);
+
+    app.innerHTML = '<main>' + content + '</main>' +
+      '<nav class="bottom-nav" aria-label="Sezioni"><div class="bottom-nav-inner">' +
+      TABS.map(function(tab){
+        return '<button type="button" data-action="go-tab" data-tab="' + tab.id + '" aria-label="' + tab.label + '"' +
+          (ui.tab === tab.id ? ' aria-current="page"' : '') + '>' + icon(tab.icon) + '<span>' + tab.label + '</span></button>';
+      }).join('') + '</div></nav>';
+  }
+  function showToast(message){
+    var toast = document.getElementById('toast');
+    if(!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(ui.toastTimer);
+    ui.toastTimer = window.setTimeout(function(){ toast.classList.remove('show'); },4600);
+  }
+  function downloadFile(filename,content,type){
+    var blob = new Blob([content],{type:type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+  }
+  function buildStandaloneHtml(){
+    var cloneRoot = document.documentElement.cloneNode(true);
+    cloneRoot.querySelectorAll('script').forEach(function(el){
+      if(el.id !== 'app-script') el.remove();
+    });
+    cloneRoot.querySelectorAll('style').forEach(function(el){
+      if(el.id !== 'app-style') el.remove();
+    });
+    cloneRoot.querySelectorAll('link').forEach(function(el){
+      var rel = (el.getAttribute('rel') || '').toLowerCase();
+      if(rel !== 'icon' && rel !== 'apple-touch-icon') el.remove();
+    });
+    var app = cloneRoot.querySelector('#app');
+    if(app) app.innerHTML = '';
+    var toast = cloneRoot.querySelector('#toast');
+    if(toast){ toast.textContent = ''; toast.className = 'toast'; }
+    var modal = cloneRoot.querySelector('#modal-root');
+    if(modal) modal.innerHTML = '';
+    var body = cloneRoot.querySelector('body');
+    if(body) body.classList.remove('modal-open');
+    var embedded = document.createElement('script');
+    embedded.id = 'embedded-state';
+    embedded.textContent = 'window.__EMBEDDED_STATE__=' +
+      JSON.stringify(state).replace(/</g,'\\u003c') + ';';
+    var appScript = cloneRoot.querySelector('#app-script');
+    if(appScript && appScript.parentNode) appScript.parentNode.insertBefore(embedded,appScript);
+    return '<!doctype html>\n' + cloneRoot.outerHTML + '\n';
+  }
+
+  /* ---------- lettura e validazione moduli ---------- */
+  function formValues(form){
+    var data = new FormData(form);
+    var values = {};
+    data.forEach(function(value,key){ values[key] = String(value); });
+    return values;
+  }
+  function validateStartValues(v,requireLocation){
+    if(requireLocation && v.location !== 'casa' && v.location !== 'pubblica'){
+      return 'Seleziona dove hai ricaricato: Casa o Pubblica.';
+    }
+    if(!validDateString(v.startDate)) return 'Inserisci una data di inizio valida.';
+    var odo = parseNumInput(v.odometer);
+    if(odo == null || odo < 0 || odo > 2000000) return 'Inserisci i km sul contachilometri.';
+    var soc = parseNumInput(v.socStart);
+    if(soc == null || soc < 0 || soc > 100) return 'Inserisci la percentuale iniziale della batteria (da 0 a 100).';
+    if(v.rangeStart && v.rangeStart.trim() !== ''){
+      var range = parseNumInput(v.rangeStart);
+      if(range == null || range < 0 || range > 2000) return 'L\u2019autonomia stimata iniziale non è un numero valido.';
+    }
+    return '';
+  }
+  function validateEndValues(v){
+    var socStart = parseNumInput(v.socStart);
+    var socEnd = parseNumInput(v.socEnd);
+    if(socEnd == null || socEnd < 0 || socEnd > 100) return 'Inserisci la percentuale finale della batteria (da 0 a 100).';
+    if(socStart != null && socEnd <= socStart){
+      return 'La percentuale finale (' + fmtInt(socEnd) + '%) deve essere maggiore di quella iniziale (' + fmtInt(socStart) + '%): controlla i due valori.';
+    }
+    var kwh = parseNumInput(v.kwh);
+    if(kwh == null || kwh <= 0 || kwh > 500) return 'Inserisci i kWh immessi misurati dalla wallbox o dalla colonnina.';
+    var price = parseNumInput(v.price);
+    if(price == null || price < 0 || price > 10) return 'Inserisci il prezzo dell\u2019elettricità in €/kWh.';
+    var diesel = parseNumInput(v.diesel);
+    if(diesel == null || diesel < 0 || diesel > 10) return 'Inserisci il prezzo del gasolio in €/l per il confronto.';
+    if(v.cost && v.cost.trim() !== ''){
+      var cost = parseNumInput(v.cost);
+      if(cost == null || cost < 0 || cost > 10000) return 'Il costo inserito non è un numero valido.';
+    }
+    if(v.rangeEnd && v.rangeEnd.trim() !== ''){
+      var rangeEnd = parseNumInput(v.rangeEnd);
+      if(rangeEnd == null || rangeEnd < 0 || rangeEnd > 2000) return 'L\u2019autonomia finale non è un numero valido.';
+    }
+    if(!validDateString(v.endDate)) return 'Inserisci una data di fine valida.';
+    if(v.endDate < v.startDate) return 'La data di fine è prima della data di inizio: controlla le date.';
+    var startIso = dateTimeToIso(v.startDate,v.startTime || '');
+    var endIso = dateTimeToIso(v.endDate,v.endTime || '');
+    if(startIso && endIso && endIso < startIso) return 'L\u2019orario di fine è prima dell\u2019orario di inizio: controlla date e ore.';
+    return '';
+  }
+  function chargeFromValues(v,existing){
+    var kwh = parseNumInput(v.kwh);
+    var price = parseNumInput(v.price);
+    var enteredCost = v.cost && v.cost.trim() !== '' ? parseNumInput(v.cost) : null;
+    return {
+      id: existing ? existing.id : state.nextId++,
+      legacyId: existing ? existing.legacyId : null,
+      status: 'completed',
+      location: v.location,
+      odometerKm: parseNumInput(v.odometer),
+      startDate: v.startDate,
+      startAt: dateTimeToIso(v.startDate,v.startTime || ''),
+      endDate: v.endDate,
+      endAt: dateTimeToIso(v.endDate,v.endTime || ''),
+      socStart: parseNumInput(v.socStart),
+      rangeStartKm: parseNumInput(v.rangeStart),
+      socEnd: parseNumInput(v.socEnd),
+      rangeEndKm: parseNumInput(v.rangeEnd),
+      kwhInput: kwh,
+      priceElecEurKwh: price,
+      priceDieselEurL: parseNumInput(v.diesel),
+      costEur: enteredCost != null ? enteredCost : (kwh != null && price != null ? kwh * price : null),
+      note: v.note && v.note.trim() ? v.note.trim().slice(0,500) : null
+    };
+  }
+
+  function handleForm(form){
+    var kind = form.getAttribute('data-form');
+    var v = formValues(form);
+    var error = '';
+
+    if(kind === 'start'){
+      if(pendingCharge()){ showFormError(form,'C\u2019è già una ricarica in corso: completala o annullala prima di iniziarne un\u2019altra.'); return; }
+      error = validateStartValues(v,true);
+      if(error){ showFormError(form,error); return; }
+      state.charges.push({
+        id: state.nextId++, legacyId: null, status: 'pending', location: v.location,
+        odometerKm: parseNumInput(v.odometer), startDate: v.startDate,
+        startAt: dateTimeToIso(v.startDate,v.startTime || ''), endDate: null, endAt: null,
+        socStart: parseNumInput(v.socStart), rangeStartKm: parseNumInput(v.rangeStart),
+        socEnd: null, rangeEndKm: null, kwhInput: null,
+        priceElecEurKwh: null, priceDieselEurL: null, costEur: null,
+        note: v.note && v.note.trim() ? v.note.trim().slice(0,500) : null
+      });
+      saveAndRender('Ricarica avviata. Quando stacchi, torna qui e completala.');
+      return;
+    }
+
+    if(kind === 'complete' || kind === 'create-completed'){
+      error = validateStartValues(v,true) || validateEndValues(v);
+      if(error){ showFormError(form,error); return; }
+      if(kind === 'complete'){
+        var id = Number(form.getAttribute('data-id'));
+        var index = state.charges.findIndex(function(c){ return c.id === id; });
+        if(index < 0){ showFormError(form,'Non trovo più la ricarica in corso. Ricarica la pagina e riprova.'); return; }
+        state.charges[index] = chargeFromValues(v,state.charges[index]);
+        saveAndRender('Ricarica completata e salvata. Totali e grafico aggiornati.');
+      } else {
+        if(pendingCharge()){ showFormError(form,'C\u2019è una ricarica in corso: completala prima di registrarne un\u2019altra.'); return; }
+        state.charges.push(chargeFromValues(v,null));
+        ui.mode = 'start';
+        saveAndRender('Ricarica registrata. Totali e grafico aggiornati.');
+      }
+      return;
+    }
+
+    if(kind === 'edit-charge'){
+      var editId = Number(form.getAttribute('data-id'));
+      var editIndex = state.charges.findIndex(function(c){ return c.id === editId; });
+      if(editIndex < 0){ showFormError(form,'Non trovo più questa ricarica.'); return; }
+      var existing = state.charges[editIndex];
+      if(existing.status === 'pending'){
+        error = validateStartValues(v,false);
+        if(error){ showFormError(form,error); return; }
+        state.charges[editIndex] = Object.assign({},existing,{
+          location: v.location === 'casa' || v.location === 'pubblica' ? v.location : null,
+          odometerKm: parseNumInput(v.odometer),
+          startDate: v.startDate,
+          startAt: dateTimeToIso(v.startDate,v.startTime || ''),
+          socStart: parseNumInput(v.socStart),
+          rangeStartKm: parseNumInput(v.rangeStart),
+          note: v.note && v.note.trim() ? v.note.trim().slice(0,500) : null
+        });
+      } else {
+        error = validateStartValues(v,true) || validateEndValues(v);
+        if(error){ showFormError(form,error); return; }
+        state.charges[editIndex] = chargeFromValues(v,existing);
+      }
+      closeModal();
+      saveAndRender('Ricarica aggiornata: totali e grafico ricalcolati.');
+      return;
+    }
+
+    if(kind === 'add-fast'){
+      var fastKwh = parseNumInput(v.kwh);
+      var fastPrice = parseNumInput(v.price);
+      var fastCost = v.cost && v.cost.trim() !== '' ? parseNumInput(v.cost) : null;
+      var fastDuration = v.durationMin && v.durationMin.trim() !== '' ? parseNumInput(v.durationMin) : null;
+      if(fastKwh == null || fastKwh <= 0 || fastKwh > 500){ showFormError(form,'Inserisci i kWh immessi alla colonnina fast.'); return; }
+      if(fastPrice != null && (fastPrice < 0 || fastPrice > 10)){ showFormError(form,'Il prezzo in €/kWh non è valido.'); return; }
+      if(fastCost != null && (fastCost < 0 || fastCost > 10000)){ showFormError(form,'Il costo totale non è valido.'); return; }
+      if(fastCost == null && fastPrice == null){ showFormError(form,'Inserisci il prezzo in €/kWh oppure il costo totale.'); return; }
+      if(fastDuration != null && (fastDuration < 0 || fastDuration > 10000)){ showFormError(form,'La durata in minuti non è valida.'); return; }
+      if(v.date && !validDateString(v.date)){ showFormError(form,'La data non è valida.'); return; }
+      if(!Array.isArray(state.fastCharges)) state.fastCharges = [];
+      state.fastCharges.push({
+        id:'fast-utente-' + (state.nextFastId || 1),
+        operator:(v.operator && v.operator.trim() ? v.operator.trim().slice(0,80) : 'Colonnina fast'),
+        date:v.date || null, dateFrom:null, dateTo:null,
+        kwh:fastKwh,
+        costEur:fastCost != null ? fastCost : fastKwh * fastPrice,
+        priceEurKwh:fastPrice,
+        durationMin:fastDuration,
+        note:null
+      });
+      state.nextFastId = (state.nextFastId || 1) + 1;
+      state.fastSeeded = true;
+      saveAndRender('Ricarica aggiunta al registro fast escluso: i calcoli effettivi non cambiano.');
+      return;
+    }
+
+    if(kind === 'settings'){
+      var fields = [
+        ['batteryKwh','capacità utile della batteria',0.1,300],
+        ['dieselConsumptionL100','consumo della ex auto termica',0.1,50],
+        ['dieselPriceDefaultEurL','prezzo carburante predefinito',0,10],
+        ['homePriceDefaultEurKwh','prezzo elettricità domestica',0,10],
+        ['monthlyKm','percorrenza mensile',0,100000],
+        ['installmentEur','rata auto',0,100000],
+        ['voltageV','tensione',1,1000]
+      ];
+      var next = {};
+      for(var i=0;i<fields.length;i++){
+        var value = parseNumInput(v[fields[i][0]]);
+        if(value == null || value < fields[i][2] || value > fields[i][3]){
+          showFormError(form,'Controlla il campo: ' + fields[i][1] + '.');
+          return;
+        }
+        next[fields[i][0]] = value;
+      }
+      state.settings = next;
+      saveAndRender('Parametri aggiornati: tutti i calcoli sono stati rifatti.');
+    }
+  }
+
+  function analyseBackupText(text){
+    var errorBox = document.getElementById('backup-error');
+    try{
+      var parsed = parseBackup(text);
+      ui.parsedBackup = parsed;
+      if(errorBox){ errorBox.textContent = ''; errorBox.classList.remove('show'); }
+      var done = sortedCompleted(state.charges);
+      var pending = pendingCharge();
+      var body = '<p>Backup in formato ' + (parsed.format === 'vecchio' ? 'della vecchia app' : 'nuovo') + ':</p>' +
+        row('Ricariche concluse',fmtInt(parsed.completed)) +
+        row('Ricarica in corso',parsed.hasPending ? 'sì' : 'no') +
+        row('kWh immessi totali',fmtNum(parsed.totalKwh,2)) +
+        row('Totale pagato',fmtEur(parsed.totalPaid)) +
+        row('Periodo',parsed.firstDate ? fmtDate(parsed.firstDate) + ' – ' + fmtDate(parsed.lastDate) : '—') +
+        row('Fast storiche escluse (separate)',
+          fmtInt(parsed.fastCount) + ' · ' + fmtNum(parsed.fastKwh,2) + ' kWh · ' + fmtEur(parsed.fastPaid)) +
+        row('Parametri',parsed.settings ? 'inclusi nel backup' : 'non inclusi: restano quelli attuali') +
+        '<p style="font-weight:800;color:var(--danger)">I dati attualmente salvati (' + fmtInt(done.length) +
+        ' ricariche concluse' + (pending ? ' e una in corso' : '') +
+        ') verranno sostituiti. Se non sei sicuro, fai prima una copia del backup attuale.</p>';
+      openConfirm('Sostituire i dati con questo backup?',body,'Sì, sostituisci i dati',function(){
+        var p = ui.parsedBackup;
+        if(!p) return;
+        state = {
+          version: 1,
+          seededAt: new Date().toISOString(),
+          nextId: p.charges.reduce(function(m,c){ return Math.max(m,c.id); },0) + 1,
+          nextFastId: state.nextFastId || 1,
+          fastSeeded: true,
+          fastCharges: clone(p.fastCharges || []),
+          settings: p.settings ? clone(p.settings) : clone(state.settings),
+          charges: clone(p.charges)
+        };
+        storageCorruptRaw = null;
+        storageErrorMessage = '';
+        storageAvailable = true;
+        var saved = persistState(state,true);
+        closeModal();
+        render();
+        showToast('Backup ripristinato: ' + p.completed + ' ricariche concluse' +
+          (p.hasPending ? ' e una in corso' : '') + '.' +
+          (saved ? '' : ' Attenzione: salvataggio locale non riuscito.'));
+      });
+    }catch(e){
+      ui.parsedBackup = null;
+      if(errorBox){
+        errorBox.textContent = e.message || 'Backup non valido.';
+        errorBox.classList.add('show');
+      } else {
+        showToast(e.message || 'Backup non valido.');
+      }
+    }
+  }
+
+  /* ---------- eventi ---------- */
+  document.addEventListener('click',function(event){
+    var target = event.target.closest('[data-action]');
+    if(!target) return;
+    var action = target.getAttribute('data-action');
+
+    if(action === 'modal-backdrop'){
+      if(event.target === target) closeModal();
+      return;
+    }
+    if(action === 'close-modal'){ closeModal(); return; }
+    if(action === 'confirm-yes'){
+      var fn = ui.confirmAction;
+      ui.confirmAction = null;
+      if(fn) fn();
+      return;
+    }
+    if(action === 'go-tab'){
+      ui.tab = target.getAttribute('data-tab');
+      render();
+      window.scrollTo({top:0});
+      return;
+    }
+    if(action === 'set-mode'){ ui.mode = target.getAttribute('data-mode'); render(); return; }
+    if(action === 'set-filter'){ ui.filter = target.getAttribute('data-filter'); render(); return; }
+    if(action === 'set-metric'){ ui.metric = target.getAttribute('data-metric'); render(); return; }
+    if(action === 'select-month'){ ui.selectedMonth = Number(target.getAttribute('data-month')); render(); return; }
+    if(action === 'set-monthly-km'){
+      state.settings.monthlyKm = Number(target.getAttribute('data-km'));
+      saveAndRender('Percorrenza mensile aggiornata.');
+      return;
+    }
+    if(action === 'pick-location'){
+      var form = target.closest('form');
+      if(!form) return;
+      var location = target.getAttribute('data-location');
+      var hidden = form.querySelector('input[name="location"]');
+      if(hidden) hidden.value = location;
+      form.querySelectorAll('[data-action="pick-location"]').forEach(function(btn){
+        btn.setAttribute('aria-pressed',btn.getAttribute('data-location') === location ? 'true' : 'false');
+      });
+      var priceInput = form.querySelector('input[name="price"]');
+      if(form.getAttribute('data-autoprice') === '1' && priceInput && priceInput.dataset.touched !== '1'){
+        priceInput.value = defaultPriceFor(location);
+        updateCostHint(form);
+      }
+      return;
+    }
+    if(action === 'cancel-pending'){
+      var pending = pendingCharge();
+      if(!pending) return;
+      openConfirm('Annullare la ricarica in corso?',
+        '<p>I dati di partenza del ' + fmtDate(pending.startDate) + ' (' + fmtInt(pending.odometerKm) +
+        ' km, ' + fmtInt(pending.socStart) + '%) verranno cancellati, il tratto provvisorio fino al suo inizio uscirà dai totali e potrai iniziare una nuova ricarica da zero.</p>',
+        'Sì, annulla la ricarica',function(){
+          state.charges = state.charges.filter(function(c){ return c.id !== pending.id; });
+          closeModal();
+          saveAndRender('Ricarica in corso annullata.');
+        });
+      return;
+    }
+    if(action === 'edit-charge'){
+      var charge = state.charges.find(function(c){ return c.id === Number(target.getAttribute('data-id')); });
+      if(charge) openModal('Modifica ricarica del ' + fmtDate(charge.startDate),editChargeHtml(charge));
+      return;
+    }
+    if(action === 'delete-charge'){
+      var deleting = state.charges.find(function(c){ return c.id === Number(target.getAttribute('data-id')); });
+      if(!deleting) return;
+      var body = deleting.status === 'pending'
+        ? '<p>La ricarica in corso iniziata il ' + fmtDate(deleting.startDate) + ' a ' + fmtInt(deleting.odometerKm) +
+          ' km (' + fmtInt(deleting.socStart) + '%) verrà cancellata. Anche il tratto provvisorio fino al suo inizio uscirà dai totali, perché quel punto di misura non esisterà più.</p>'
+        : '<p>La ricarica del ' + fmtDate(deleting.startDate) + ' a ' + fmtInt(deleting.odometerKm) +
+          ' km (' + fmtEur(deleting.costEur) + ') verrà cancellata e i totali verranno ricalcolati senza di lei. Non si può annullare: se vuoi una copia, fai prima un backup.</p>';
+      openConfirm('Eliminare questa ricarica?',body,'Sì, elimina',function(){
+        state.charges = state.charges.filter(function(c){ return c.id !== deleting.id; });
+        closeModal();
+        saveAndRender('Ricarica eliminata.');
+      });
+      return;
+    }
+    if(action === 'delete-fast'){
+      var fastId = target.getAttribute('data-id');
+      var deletingFast = (state.fastCharges || []).find(function(c){ return c.id === fastId; });
+      if(!deletingFast) return;
+      openConfirm('Eliminare dal registro fast escluso?',
+        '<p>La ricarica ' + escapeHtml(deletingFast.operator) + ' da ' + fmtNum(deletingFast.kwh,2) +
+        ' kWh (' + fmtEur(deletingFast.costEur) + ') verrà tolta dal registro separato. ' +
+        'I calcoli effettivi non cambiano in nessun caso, perché non ne ha mai fatto parte.</p>',
+        'Sì, elimina dal registro',function(){
+          state.fastCharges = (state.fastCharges || []).filter(function(c){ return c.id !== fastId; });
+          state.fastSeeded = true;
+          closeModal();
+          saveAndRender('Ricarica tolta dal registro fast escluso.');
+        });
+      return;
+    }
+    if(action === 'download-index'){
+      downloadFile('index.html',buildStandaloneHtml(),'text/html;charset=utf-8');
+      showToast('index.html scaricato con i dati attuali come punto di partenza.');
+      return;
+    }
+    if(action === 'copy-backup'){
+      var text = JSON.stringify(buildExport(state.charges,state.settings,state.fastCharges),null,2);
+      var area = document.getElementById('backup-export');
+      function fallback(){
+        if(area){ area.focus(); area.select(); }
+        showToast('Copia automatica non riuscita: il testo è selezionato, copialo a mano.');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('Backup copiato: incollalo nelle Note o mandalo per email a te stesso.');
+        }).catch(fallback);
+      } else fallback();
+      return;
+    }
+    if(action === 'download-json'){
+      downloadFile('backup-ricariche-e-c4-x-' + todayLocal() + '.json',
+        JSON.stringify(buildExport(state.charges,state.settings,state.fastCharges),null,2),'application/json');
+      return;
+    }
+    if(action === 'download-csv'){
+      var inventory = computeInventory(state.charges,state.settings);
+      downloadFile('ricariche-e-c4-x-' + todayLocal() + '.csv',
+        buildCsv(state.charges,state.settings,inventory.segments,state.fastCharges),'text/csv;charset=utf-8');
+      return;
+    }
+    if(action === 'download-corrupt'){
+      if(storageCorruptRaw != null){
+        downloadFile('dati-locali-non-leggibili-' + todayLocal() + '.txt',storageCorruptRaw,'text/plain;charset=utf-8');
+      }
+      return;
+    }
+    if(action === 'analyse-backup'){
+      var importArea = document.getElementById('backup-import');
+      analyseBackupText(importArea ? importArea.value : '');
+      return;
+    }
+    if(action === 'reset-initial'){
+      var done = sortedCompleted(state.charges);
+      var currentPending = pendingCharge();
+      openConfirm('Ripristinare i dati iniziali?',
+        '<p>Verranno rimesse le tre ricariche concluse, quella in corso del 28/12/2026, le nove fast storiche escluse e i parametri iniziali.</p>' +
+        '<p style="font-weight:800;color:var(--danger)">I dati attuali (' + fmtInt(done.length) +
+        ' ricariche concluse' + (currentPending ? ' e una in corso' : '') +
+        ') verranno sostituiti. Se vuoi conservarli, scarica prima il backup JSON.</p>',
+        'Sì, ripristina i dati iniziali',function(){
+          state = initialState();
+          storageCorruptRaw = null;
+          storageErrorMessage = '';
+          storageAvailable = true;
+          ui.selectedMonth = null;
+          var saved = persistState(state,true);
+          closeModal();
+          render();
+          showToast('Dati iniziali ripristinati.' + (saved ? '' : ' Attenzione: salvataggio locale non riuscito.'));
+        });
+    }
+  });
+
+  document.addEventListener('keydown',function(event){
+    if(event.key === 'Escape' && document.getElementById('modal-root').innerHTML){
+      closeModal();
+      return;
+    }
+    var target = event.target.closest ? event.target.closest('[data-action="select-month"]') : null;
+    if(target && (event.key === 'Enter' || event.key === ' ')){
+      event.preventDefault();
+      ui.selectedMonth = Number(target.getAttribute('data-month'));
+      render();
+    }
+  });
+
+  function updateCostHint(form){
+    var kwhInput = form.querySelector('input[name="kwh"]');
+    var priceInput = form.querySelector('input[name="price"]');
+    var costInput = form.querySelector('input[name="cost"]');
+    var hint = form.querySelector('[data-cost-hint]');
+    if(!kwhInput || !priceInput || !costInput || !hint) return;
+    var kwh = parseNumInput(kwhInput.value);
+    var price = parseNumInput(priceInput.value);
+    var autoCost = kwh != null && price != null ? kwh * price : null;
+    costInput.placeholder = autoCost != null ? numToInput(autoCost) : 'calcolato da solo';
+    hint.textContent = autoCost != null
+      ? 'Calcolato: ' + fmtEur(autoCost) + ' (kWh × prezzo). Lascia vuoto per usarlo, oppure scrivi un importo diverso se hai pagato altro.'
+      : 'Lascia vuoto: lo calcolo io da kWh × prezzo.';
+    if(form.getAttribute('data-form') === 'edit-charge' && costInput.dataset.touched !== '1' && autoCost != null){
+      costInput.value = numToInput(autoCost,2);
+    }
+  }
+  document.addEventListener('input',function(event){
+    var input = event.target;
+    if(!input || !input.name) return;
+    if(input.name === 'price') input.dataset.touched = '1';
+    if(input.name === 'cost') input.dataset.touched = '1';
+    if(input.name === 'kwh' || input.name === 'price'){
+      var form = input.closest('form');
+      if(form) updateCostHint(form);
+    }
+  });
+  document.addEventListener('change',function(event){
+    if(event.target && event.target.id === 'monthly-km'){
+      var value = parseNumInput(event.target.value);
+      if(value != null && value >= 0 && value <= 100000){
+        state.settings.monthlyKm = value;
+        saveAndRender('Percorrenza mensile aggiornata.');
+      } else {
+        event.target.value = numToInput(state.settings.monthlyKm,0);
+        showToast('Inserisci una percorrenza mensile valida in km.');
+      }
+      return;
+    }
+    if(event.target && event.target.id === 'backup-file'){
+      var file = event.target.files && event.target.files[0];
+      if(!file) return;
+      file.text().then(function(text){
+        var area = document.getElementById('backup-import');
+        if(area) area.value = text;
+        analyseBackupText(text);
+      }).catch(function(){
+        showToast('Non sono riuscito a leggere il file selezionato.');
+      });
+      event.target.value = '';
+    }
+  });
+  document.addEventListener('submit',function(event){
+    var form = event.target.closest('form[data-form]');
+    if(!form) return;
+    event.preventDefault();
+    handleForm(form);
+  });
+
+  /* Esposto solo per verifiche automatiche dei calcoli; l\u2019app non ne dipende. */
+  window.__COSTI_RICARICA__ = {
+    computeInventory: computeInventory,
+    aggregate: aggregate,
+    monthlyData: monthlyData,
+    parseBackup: parseBackup,
+    buildExport: buildExport,
+    buildCsv: buildCsv,
+    deriveCharge: deriveCharge,
+    seedFastCharges: seedFastCharges,
+    fastTotals: fastTotals,
+    buildStandaloneHtml: buildStandaloneHtml,
+    initialState: initialState,
+    getState: function(){ return clone(state); }
+  };
+
+  if(document.getElementById('app')) render();
+  </script>
 </body>
 </html>
